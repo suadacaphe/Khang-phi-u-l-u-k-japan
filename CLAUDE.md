@@ -1,11 +1,11 @@
-# Khang phiêu lưu ký: Nhật Bản
+# Phiêu lưu ký: Nhật Bản
 
-Game nhập vai pixel cho Khang (10 tuổi) học tiếng Nhật TỪ SỐ 0: bảng chữ cái trước, rồi từ đơn giản. Tách từ game tiếng Anh `khang-adventure-2` ngày 2026-12-22 (chung bộ máy, truyện Hồi 1–3 và hình). Chữ và từ là "phép thuật" của cuộc phiêu lưu; bé không được cảm thấy đang làm bài tập.
+Game nhập vai pixel cho bé học tiếng Nhật TỪ SỐ 0: bảng chữ cái trước, rồi từ đơn giản. Tách từ bản tiếng Anh ngày 2026-12-22 (chung bộ máy, truyện Hồi 1–3 và hình). Chữ và từ là "phép thuật" của cuộc phiêu lưu; bé không được cảm thấy đang làm bài tập.
 Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhiều. Bố biết lập trình nhưng chỉ muốn làm chủ sản phẩm.
 
 ## Cách làm việc (một agent làm tất cả)
 - Chỉ MỘT agent (Claude Code), MỘT thư mục, MỘT bản game. Không tạo thêm "vai", không tạo thư mục game song song.
-- Agent tự quyết thiết kế, cốt truyện, tên gọi, số liệu. Bố chỉ trả lời: "Khang thấy vui không?" và "Hình có đồng bộ không?".
+- Agent tự quyết thiết kế, cốt truyện, tên gọi, số liệu. Bố chỉ trả lời: "Bé thấy vui không?" và "Hình có đồng bộ không?".
 - Mỗi ngày làm MỘT việc trong `BACKLOG.md`, rồi DỪNG và báo cáo bằng tiếng Việt đơn giản, **tối đa 8 dòng**, kèm 1 ảnh chụp hoặc 1 lệnh để chạy thử. Không viết file báo cáo dài.
 - Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng). Ngoại lệ: `story/act-1.json` (truyện), `ART-LIST.md` (danh sách hình cần vẽ) và `ART-CONTRACT.md` (hợp đồng kỹ thuật với AI vẽ hình).
 - Không tạo "bản nháp" hay file trùng tên ("xxx 2"). Sửa file đã có.
@@ -27,9 +27,9 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 - Ô bản đồ: 64x64, ghép liền không lộ đường nối. Sprite sheet lưới đều, không có khoảng cách giữa các ô.
 - Nhân vật và NPC đi trên bản đồ: 64x64, dáng chibi. Sprite sheet lưới đều; mỗi hàng một hướng theo thứ tự xuống, trái, phải, lên; mỗi hướng 4 khung (khung 1 là đứng yên).
 - Quái trên bản đồ: 64x64 (mini boss 96x96, trùm 128x128). Quái trong trận: thường 128x128, mini boss 192x192, trùm 256x256.
-- **Hình trong trận đánh: 128x128, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
+- **Hình trong trận đánh: 128x128, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Nhân vật chính đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Nhân vật chính cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
 - Chân dung hội thoại: 192x192, mỗi biểu cảm một file.
-- Áo và mũ của Khang là lớp mặc chồng (`js/outfit.js`): trên bản đồ mỗi món 192x64 (nhìn trước, bên phải, sau); mũ trong trận 64x64. Áo trong trận vẽ liền người.
+- Áo và mũ của nhân vật chính là lớp mặc chồng (`js/outfit.js`): trên bản đồ mỗi món 192x64 (nhìn trước, bên phải, sau); mũ trong trận 64x64. Áo trong trận vẽ liền người.
 - Biểu tượng vật phẩm/phép: 64x64.
 - Tên file bằng TIẾNG ANH, chữ thường, nối bằng gạch: `hero-walk.png`, `monster-squirrel.png`, `portrait-elder-happy.png`, `tileset-forest.png`.
 - Hiệu ứng phép (lửa, nước, gió, đất) do code tạo bằng hạt: KHÔNG cần vẽ.
@@ -46,12 +46,12 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 2. **Hai tầng chiến đấu.** Tầng luật (`js/battle.js` thuần, không có màn hình, không lưu trữ; số trong `data/config.json`) không phụ thuộc hình. Tầng nội dung (quái, vũ khí, động tác) lấy từ truyện và danh sách hình.
 3. **Tính năng mới do Bố quyết.** Mỗi tính năng ghi vào `BACKLOG.md` trước khi làm, để không mất dấu.
 4. **Nội dung là dữ liệu, code là bộ máy.** Lời thoại, tên, số, bản đồ, danh sách từ nằm trong `data/` hoặc `story/` (một file cho mỗi vùng, ví dụ `story/act-1.json`). Không viết chữ truyện hay số trong file `.js`. Lưu game bằng `localStorage`, có số `version` và chuyển đổi khi đổi định dạng.
-5. **"Xong" nghĩa là:** Khang chơi 10 phút và xin chơi tiếp.
+5. **"Xong" nghĩa là:** Bé chơi 10 phút và xin chơi tiếp.
 
 ## Luật chiến đấu (giữ từ bản cũ)
 - Mỗi lượt: người chơi chọn 1 chiêu của hệ vũ khí đang cầm (tối đa 4, tốn mana), rồi trả lời một từ. Hoặc đổi vũ khí, mất lượt đó.
 - Đúng: đòn trúng. Sai: đòn trượt, vẫn hiện đáp án và câu ví dụ để học.
-- Quái LUÔN đánh mỗi lượt (trừ khi nó chết ở lượt của Khang).
+- Quái LUÔN đánh mỗi lượt (trừ khi nó chết ở lượt của nhân vật chính).
 - Vòng tương khắc: nước → lửa → băng → gió → đất → nước. Hiệu quả ×1,6, bị kháng ×0,7.
 - Trận 5–8 lượt; thua thì về lại với đầy máu, không bị phạt nặng.
 - Trùm có 3 lớp "Giáp Chữ": trả lời đúng thì vỡ một lớp.
@@ -64,7 +64,7 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 - Pixel hiển thị sắc nét (nearest-neighbour). Canvas 1024×768, camera zoom ×1 (cỡ B), WebGL, `pixelArt` + `roundPixels` (xem `ART-CONTRACT.md` mục A). Hiệu ứng HD-2D làm rẻ trước, nặng sau, đo fps trên iPad.
 
 ## Phần học (khác bản tiếng Anh)
-- `data/words.json`: chữ cái (`kind: "kana"`) và từ (`kind: "word"`), 10 chặng (`level`): Hiragana → từ → が/ぱ → từ → きゃ → từ → Katakana → từ → ガ/パ → từ. Từ chỉ ra khi Khang đã đọc được mọi chữ trong từ đó.
+- `data/words.json`: chữ cái (`kind: "kana"`) và từ (`kind: "word"`), 10 chặng (`level`): Hiragana → từ → が/ぱ → từ → きゃ → từ → Katakana → từ → ガ/パ → từ. Từ chỉ ra khi bé đã đọc được mọi chữ trong từ đó.
 - Chưa dùng Kanji. `kanji` trong dữ liệu chỉ để máy đọc đúng giọng.
 - Chữ hay từ mới luôn được giới thiệu trước (hình chữ, cách đọc, ví dụ, tiếng) rồi mới hỏi.
 - 4 bậc hỏi: đọc chữ → tìm chữ → nghe rồi chọn → chữ dễ nhầm. Luật ôn: `js/word-memory.js`, số trong `data/config.json` (`words`).

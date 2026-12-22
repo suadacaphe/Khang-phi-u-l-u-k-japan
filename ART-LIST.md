@@ -1,5 +1,5 @@
 # Danh sách hình cần vẽ
-Hình đã có: chép từ `khang-adventure-2` (xem `CREDITS.md`). Luật vẽ: `ART-CONTRACT.md`.
+Hình đã có: chép từ bản tiếng Anh (xem `CREDITS.md`). Luật vẽ: `ART-CONTRACT.md`.
 
 ## Lô J1 (chưa vẽ, đang dùng hình tạm)
 Bốn hình cùng kiểu, `assets/icons/items/`, 64x64: viên đá tròn cổ, một chữ khắc phát sáng vàng ở giữa.
