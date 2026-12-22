@@ -47,8 +47,10 @@ html, body {
 .message .big { font-size: 34px; line-height: 1.15; }
 .message .ja { font-size: 60px; line-height: 1.1; white-space: nowrap; }
 .message .ja.long { font-size: 46px; }
-.message .tip { color: #ba3a18; }
-.message .pair b, .prompt .pair b { font-size: 1.5em; }
+.message .tip { color: #ba3a18; font-size: 17px; line-height: 1.15; }
+.message p { margin-bottom: 2px !important; }
+.message .small { min-height: 0; }
+.message .pair b, .prompt .pair b { font-size: 1.4em; line-height: 1; }
 .hear { font-size: 26px; min-height: 72px; padding: 0 18px; align-self: center; }
 .message .pair { font-size: 27px; line-height: 1.2; color: #4e6f36; }
 .message .example { font-size: 20px; line-height: 1.25; }
