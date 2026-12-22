@@ -1,0 +1,234 @@
+{
+ "_note": "Map of the zone coral-reef; see brook-forest.json for the format. ground: . wet sand, # boardwalk from the harbor, ~ shallow pools and the sea, x black rocks (nobody can stand there). From the harbor (west) the boardwalk ends on the sand; paths of sand wind east between pools and corals to the crab's cave in the north-east rocks (gate crab-cave).",
+ "look": {
+  "grounds": {
+   "#": "harbor-pier",
+   "~": "reef-water",
+   "x": "reef-rock"
+  },
+  "background": "battle-reef",
+  "music": "forest",
+  "mood": {
+   "glow": 0.3,
+   "shade": 0.35,
+   "dark": 0.02
+  }
+ },
+ "ground": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "..............................xxxxxxxxxxx",
+  "..............................xxxxxxxxxxx",
+  ".............~~~~~...xxxxx....xxxxxxxxxxx",
+  "............~~~~~~~..xxxxx....xxxxxxxxxxx",
+  "...........~~~~~~~~~.xxxxx...............",
+  "............~~~~~~~......................",
+  ".............~~~~~.......................",
+  ".........................................",
+  "#########................................",
+  "#########.......................~~~......",
+  "#########.....................~~~~~~~....",
+  "...................~~~~~~~....~~~~~~~....",
+  "............xxx...~~~~~~~~~...~~~~~~~....",
+  "...........xxxxx.~~~~~~~~~~~....~~~......",
+  "....~~~~~...xxx...~~~~~~~~~..............",
+  "...~~~~~~~.........~~~~~~~...............",
+  "....~~~~~................................",
+  ".........................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "objects": {
+  "reef-cave": [
+   [
+    2240,
+    420
+   ]
+  ],
+  "reef-lantern": [
+   [
+    640,
+    720
+   ]
+  ],
+  "coral-branch": [
+   [
+    700,
+    1040
+   ],
+   [
+    1900,
+    560
+   ],
+   [
+    2300,
+    1150
+   ]
+  ],
+  "brain-coral": [
+   [
+    1250,
+    760
+   ],
+   [
+    2050,
+    1300
+   ]
+  ],
+  "tide-pool": [
+   [
+    1000,
+    1330
+   ]
+  ],
+  "kelp": [
+   [
+    700,
+    1300
+   ],
+   [
+    1500,
+    1220
+   ],
+   [
+    2150,
+    980
+   ]
+  ],
+  "big-shell": [
+   [
+    1120,
+    580
+   ]
+  ],
+  "barnacle-rocks": [
+   [
+    400,
+    1060
+   ],
+   [
+    1760,
+    760
+   ]
+  ],
+  "wreck-boat": [
+   [
+    1650,
+    1290
+   ]
+  ],
+  "fan-coral": [
+   [
+    1350,
+    1050
+   ],
+   [
+    2450,
+    760
+   ]
+  ],
+  "table-coral": [
+   [
+    880,
+    640
+   ],
+   [
+    2360,
+    1200
+   ]
+  ],
+  "staghorn-coral": [
+   [
+    1550,
+    820
+   ],
+   [
+    520,
+    1330
+   ]
+  ],
+  "bubble-coral": [
+   [
+    1150,
+    1120
+   ],
+   [
+    2170,
+    640
+   ]
+  ]
+ },
+ "walls": [],
+ "bridges": [],
+ "gates": {
+  "crab-cave": [
+   2150,
+   440,
+   180,
+   70
+  ]
+ },
+ "monsters": {
+  "fog-jelly": [
+   [
+    1000,
+    900
+   ],
+   [
+    1900,
+    1050
+   ]
+  ],
+  "frost-octopus": [
+   [
+    1500,
+    600
+   ],
+   [
+    2300,
+    1300
+   ]
+  ],
+  "puffer-wind": [
+   [
+    800,
+    1150
+   ],
+   [
+    1880,
+    1150
+   ]
+  ],
+  "ember-shrimp": [
+   [
+    1300,
+    1300
+   ],
+   [
+    2400,
+    1050
+   ]
+  ]
+ },
+ "spots": {
+  "to-harbor": [
+   64,
+   768
+  ],
+  "hero-start": [
+   140,
+   768
+  ],
+  "reef-lantern": [
+   580,
+   760
+  ],
+  "crab-cave": [
+   2240,
+   500
+  ]
+ }
+}

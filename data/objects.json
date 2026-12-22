@@ -1,0 +1,1030 @@
+{
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … lobster-cages from Lô 31 (its little lighthouse lamp is not used: the lighthouse on the isle stays the only one; memory lanterns are the usual lantern); coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35.",
+  "tree-round": {
+    "sheet": "forest-trees",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      44,
+      24
+    ]
+  },
+  "tree-pine": {
+    "sheet": "forest-trees",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      36,
+      22
+    ]
+  },
+  "bush": {
+    "sheet": "forest-trees",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      72,
+      26
+    ],
+    "low": true
+  },
+  "rock": {
+    "sheet": "forest-trees",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      80,
+      32
+    ]
+  },
+  "bridge": {
+    "sheet": "forest-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "flat": true
+  },
+  "lantern": {
+    "sheet": "forest-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      28,
+      16
+    ],
+    "blockShift": -19,
+    "glow": [
+      18,
+      -54,
+      220
+    ]
+  },
+  "fence": {
+    "sheet": "forest-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      74,
+      14
+    ],
+    "low": true
+  },
+  "sign": {
+    "sheet": "forest-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      18,
+      12
+    ]
+  },
+  "house": {
+    "sheet": "village-house",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      168,
+      84
+    ]
+  },
+  "forge": {
+    "sheet": "village-forge",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      208,
+      84
+    ],
+    "glow": [
+      4,
+      -56,
+      260
+    ]
+  },
+  "cave-pillar": {
+    "sheet": "cave-rocks",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      66,
+      26
+    ]
+  },
+  "stalagmite": {
+    "sheet": "cave-rocks",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      76,
+      22
+    ]
+  },
+  "cave-boulders": {
+    "sheet": "cave-rocks",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      100,
+      30
+    ],
+    "low": true
+  },
+  "crystal": {
+    "sheet": "cave-rocks",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      66,
+      20
+    ],
+    "low": true,
+    "glow": [
+      0,
+      -34,
+      200,
+      "120,235,225"
+    ]
+  },
+  "glow-mushroom": {
+    "sheet": "cave-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      40,
+      20
+    ],
+    "glow": [
+      0,
+      -76,
+      320,
+      "120,235,225"
+    ]
+  },
+  "small-mushrooms": {
+    "sheet": "cave-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      54,
+      16
+    ],
+    "low": true,
+    "glow": [
+      0,
+      -26,
+      190,
+      "190,240,150"
+    ]
+  },
+  "web": {
+    "sheet": "cave-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      106,
+      16
+    ],
+    "low": true,
+    "glow": [
+      0,
+      -36,
+      220,
+      "255,90,50"
+    ]
+  },
+  "mine-cart": {
+    "sheet": "cave-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      78,
+      26
+    ],
+    "low": true
+  },
+  "standing-stone": {
+    "sheet": "peak-rocks",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      44,
+      22
+    ]
+  },
+  "peak-spire": {
+    "sheet": "peak-rocks",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      60,
+      24
+    ]
+  },
+  "frost-boulders": {
+    "sheet": "peak-rocks",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      96,
+      28
+    ],
+    "low": true
+  },
+  "ice-crystal": {
+    "sheet": "peak-rocks",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      60,
+      18
+    ],
+    "low": true,
+    "glow": [
+      0,
+      -34,
+      180,
+      "150,220,255"
+    ]
+  },
+  "snowy-pine": {
+    "sheet": "peak-plants",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      36,
+      22
+    ]
+  },
+  "snowy-shrub": {
+    "sheet": "peak-plants",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      60,
+      22
+    ],
+    "low": true
+  },
+  "cairn": {
+    "sheet": "peak-plants",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      44,
+      20
+    ],
+    "low": true
+  },
+  "broken-pillar": {
+    "sheet": "peak-plants",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      52,
+      22
+    ]
+  },
+  "old-forge": {
+    "sheet": "town-forge",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      236,
+      84
+    ],
+    "glow": [
+      -20,
+      -44,
+      140
+    ],
+    "smoke": [
+      70,
+      -190
+    ]
+  },
+  "steam-pipe": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 2,
+    "base": 118,
+    "block": [
+      34,
+      16
+    ]
+  },
+  "street-lamp": {
+    "sheet": "town-street",
+    "cell": 128,
+    "frame": 0,
+    "base": 117,
+    "block": [
+      20,
+      12
+    ],
+    "blockShift": -14
+  },
+  "crates": {
+    "sheet": "town-street",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      84,
+      26
+    ]
+  },
+  "bench": {
+    "sheet": "town-street",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      90,
+      18
+    ],
+    "low": true
+  },
+  "canal-rail": {
+    "sheet": "town-street",
+    "cell": 128,
+    "frame": 3,
+    "base": 116,
+    "block": [
+      100,
+      12
+    ],
+    "low": true
+  },
+  "town-house": {
+    "sheet": "town-houses",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      176,
+      84
+    ],
+    "blockShift": 0,
+    "smoke": [
+      -38,
+      -234
+    ]
+  },
+  "town-workshop": {
+    "sheet": "town-houses",
+    "cell": 256,
+    "frame": 1,
+    "base": 248,
+    "block": [
+      175,
+      84
+    ],
+    "blockShift": 0,
+    "smoke": [
+      24,
+      -208
+    ]
+  },
+  "town-cat-house": {
+    "sheet": "town-houses",
+    "cell": 256,
+    "frame": 2,
+    "base": 248,
+    "block": [
+      175,
+      84
+    ],
+    "blockShift": 0,
+    "smoke": [
+      30,
+      -234
+    ]
+  },
+  "town-shop": {
+    "sheet": "town-houses",
+    "cell": 256,
+    "frame": 3,
+    "base": 248,
+    "block": [
+      175,
+      84
+    ],
+    "blockShift": 0,
+    "smoke": [
+      24,
+      -228
+    ]
+  },
+  "tree-planter": {
+    "sheet": "town-garden",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      60,
+      22
+    ]
+  },
+  "flower-barrel": {
+    "sheet": "town-garden",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      70,
+      22
+    ],
+    "low": true
+  },
+  "ivy-pillar": {
+    "sheet": "town-garden",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      44,
+      16
+    ]
+  },
+  "chain-posts": {
+    "sheet": "town-garden",
+    "cell": 128,
+    "frame": 3,
+    "base": 117,
+    "block": [
+      100,
+      12
+    ],
+    "low": true
+  },
+  "gear-fountain": {
+    "sheet": "town-fountain",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      180,
+      60
+    ],
+    "low": false
+  },
+  "town-cart": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      80,
+      22
+    ],
+    "low": true
+  },
+  "steel-pillar": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 0,
+    "base": 118,
+    "block": [
+      40,
+      16
+    ]
+  },
+  "gear-pile": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 3,
+    "base": 118,
+    "block": [
+      90,
+      24
+    ],
+    "low": true
+  },
+  "mine-rail-h": {
+    "sheet": "mine-rails",
+    "cell": 128,
+    "frame": 0,
+    "base": 79,
+    "flat": true
+  },
+  "mine-rail-v": {
+    "sheet": "mine-rails",
+    "cell": 128,
+    "frame": 1,
+    "base": 79,
+    "flat": true
+  },
+  "mine-support": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      96,
+      18
+    ]
+  },
+  "mine-ore": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      84,
+      22
+    ],
+    "low": true,
+    "glow": [
+      0,
+      -40,
+      160,
+      "255,120,60"
+    ]
+  },
+  "mine-coal-cart": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      80,
+      22
+    ],
+    "low": true
+  },
+  "mine-lamp": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      24,
+      14
+    ],
+    "glow": [
+      18,
+      -66,
+      200
+    ]
+  },
+  "castle-flag": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      20,
+      14
+    ]
+  },
+  "castle-statue": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      56,
+      18
+    ]
+  },
+  "castle-pillar": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      56,
+      20
+    ]
+  },
+  "castle-throne": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      80,
+      24
+    ]
+  },
+  "castle-tower-l": {
+    "sheet": "castle-towers",
+    "cell": 192,
+    "frame": 0,
+    "base": 182,
+    "block": [
+      88,
+      40
+    ]
+  },
+  "castle-tower-r": {
+    "sheet": "castle-towers",
+    "cell": 192,
+    "frame": 1,
+    "base": 182,
+    "block": [
+      88,
+      40
+    ]
+  },
+  "tower-entrance": {
+    "sheet": "tower-entrance",
+    "cell": 384,
+    "frame": 0,
+    "base": 376,
+    "block": [
+      150,
+      70
+    ],
+    "glow": [
+      0,
+      -60,
+      150
+    ]
+  },
+  "tower-stairs": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      112,
+      44
+    ],
+    "glow": [
+      0,
+      -50,
+      120
+    ]
+  },
+  "tower-down": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "low": true,
+    "block": [
+      20,
+      14
+    ],
+    "blockShift": 28
+  },
+  "tower-chest": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      84,
+      30
+    ],
+    "glow": [
+      0,
+      -30,
+      90
+    ]
+  },
+  "tower-board": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      108,
+      20
+    ]
+  },
+  "harbor-hut": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      150,
+      84
+    ]
+  },
+  "harbor-house": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 1,
+    "base": 245,
+    "block": [
+      166,
+      84
+    ]
+  },
+  "fish-stall": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 2,
+    "base": 246,
+    "block": [
+      160,
+      70
+    ]
+  },
+  "master-hut": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 3,
+    "base": 243,
+    "block": [
+      180,
+      84
+    ]
+  },
+  "fishing-boat": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 114,
+    "block": [
+      90,
+      30
+    ]
+  },
+  "net-pile": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 113,
+    "block": [
+      96,
+      30
+    ]
+  },
+  "barrels": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      76,
+      26
+    ]
+  },
+  "net-rack": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 111,
+    "block": [
+      90,
+      18
+    ]
+  },
+  "ferry": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      100,
+      40
+    ]
+  },
+  "mooring-post": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      24,
+      14
+    ]
+  },
+  "lobster-cages": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      88,
+      26
+    ]
+  },
+  "coral-branch": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      70,
+      22
+    ]
+  },
+  "brain-coral": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      80,
+      26
+    ]
+  },
+  "tide-pool": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      96,
+      30
+    ]
+  },
+  "kelp": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      44,
+      18
+    ]
+  },
+  "big-shell": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      90,
+      28
+    ]
+  },
+  "barnacle-rocks": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      100,
+      30
+    ]
+  },
+  "wreck-boat": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      104,
+      30
+    ]
+  },
+  "reef-lantern": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 119,
+    "block": [
+      28,
+      16
+    ],
+    "blockShift": -14,
+    "glow": [
+      24,
+      -72,
+      220
+    ]
+  },
+  "fan-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      80,
+      22
+    ]
+  },
+  "table-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      90,
+      26
+    ]
+  },
+  "staghorn-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      90,
+      24
+    ]
+  },
+  "bubble-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      90,
+      26
+    ]
+  },
+  "reef-cave": {
+    "sheet": "reef-cave",
+    "cell": 384,
+    "frame": 0,
+    "base": 376,
+    "block": [
+      330,
+      140
+    ]
+  },
+  "lighthouse": {
+    "sheet": "isle-lighthouse",
+    "cell": 384,
+    "frame": 0,
+    "base": 376,
+    "block": [
+      118,
+      64
+    ]
+  },
+  "keeper-cottage": {
+    "sheet": "isle-cottage",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      220,
+      84
+    ]
+  },
+  "spray-rocks": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 117,
+    "block": [
+      100,
+      30
+    ]
+  },
+  "wind-pine": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 118,
+    "block": [
+      40,
+      20
+    ]
+  },
+  "isle-bench": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 118,
+    "block": [
+      88,
+      18
+    ],
+    "low": true
+  },
+  "oil-barrels": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      96,
+      28
+    ]
+  }
+}

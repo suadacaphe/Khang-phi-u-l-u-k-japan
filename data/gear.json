@@ -1,0 +1,51 @@
+{
+  "_note": "Gear: what Khang wears and what monsters drop. A thing = slot + set (its shape, from the monster) + element (its colour, by chance) + grade. Pictures: assets/icons/items/<slot>-<set>-<element>.png. Finding the same thing twice does not make it stronger: that is for the forge (BACKLOG.md).",
+
+  "_slots_note": "effect = what it gives, one number per grade. staff: extra share of damage of every move. hat: mana. body: HP. charm: extra share of damage of the moves of its own element. The staff's element also decides which four moves he has.",
+  "slots": {
+    "staff": { "name": "Trượng", "effect": [0, 0.12, 0.24, 0.4, 0.6] },
+    "hat":   { "name": "Mũ",     "effect": [1, 2, 3, 4, 6] },
+    "body":  { "name": "Áo",     "effect": [10, 20, 35, 50, 75] },
+    "charm": { "name": "Bùa",    "effect": [0.05, 0.1, 0.15, 0.22, 0.3] }
+  },
+
+  "_grades_note": "From weak to strong. chance = how often a normal monster's thing has this grade; a mini boss or boss always drops one of bossGrade (0 = the first).",
+  "grades": [
+    { "name": "Thường",      "color": "#8e695b", "chance": 0.76 },
+    { "name": "Tốt",         "color": "#527337", "chance": 0.2 },
+    { "name": "Hiếm",        "color": "#2282bd", "chance": 0.04 },
+    { "name": "Sử Thi",      "color": "#ba3a18", "chance": 0 },
+    { "name": "Huyền Thoại", "color": "#df9c36", "chance": 0 }
+  ],
+  "bossGrade": 1,
+
+  "_sets_note": "from = the monsters that drop it (ids in story/act-*.json; a monster no set names drops any set). pictures (optional) = borrows the pictures (icons and what Khang wears) of that set.",
+  "sets": {
+    "fox":      { "name": "Cáo",   "from": ["fox-fire"] },
+    "slime":    { "name": "Slime", "from": ["bubble", "slime-water"] },
+    "squirrel": { "name": "Sóc",   "from": ["squirrel-wind"] },
+    "hedgehog": { "name": "Nhím",  "from": ["hedgehog-earth"] },
+    "bat":      { "name": "Dơi",   "from": ["bat-wind"] },
+    "mushroom": { "name": "Nấm",   "from": ["mushroom-earth", "rock-dragon"] },
+    "spider":   { "name": "Nhện",  "from": ["spider-fire"] },
+    "frog":     { "name": "Ếch",   "from": ["frog-ice"] },
+    "gear":     { "name": "Bánh Răng", "from": ["steam-puff", "gear-beetle", "kettle-imp", "frost-pipe", "fan-sprite"] },
+    "miner":    { "name": "Thợ Mỏ", "from": ["walking-hammer", "angry-cart", "furnace-golem"] },
+    "knight":   { "name": "Hiệp Sĩ", "from": ["empty-armor", "owl-wind", "cat-fire", "frost-gargoyle", "knight"] }
+  },
+
+  "_outfit_note": "Khang in what he wears: assets/characters/hero/battle/hero-<set>-<element>.png (coat) and hat-…; on the map overworld/body-… and hat-… (from the front, the right, the back). battleHat = [x, y, hair] in his four poses (guard, casting, hit, cheering): where the 64 x 64 hat picture goes, and how far to the right hair is hidden. battleHair = [left, top, bottom] and mapHair = [left, top, right, bottom] in the hat picture: hair here that sticks out around the hat is hidden. charm-… hangs on his chest (battle: 24 x 24, battleCharm = [x, y, outline of the part that can be seen or null] in his poses), staff-… is the whole staff on the map, mapStaff = [x, y] of its 64 x 64 picture seen from the front, the right, the back; in battle only its head (48 x 48), battleStaff = where the bottom middle of that picture goes: 6 empty pixels, then the tip of the wooden stick.",
+  "outfit": { "battleHat": [[30, -12, 50], [29, -12, 56], [13, -12, 50], [29, -12, 56]], "battleHair": [0, 0, 39], "mapHair": [12, 0, 52, 23],
+    "battleCharm": [[50, 44, null], [52, 45, null], [48, 41, [[40, 30], [71, 30], [67, 60], [40, 60]]], [52, 45, null]], "battleStaff": [[85, 28], [40, 32], [75, 21], [40, 32]],
+    "mapStaff": [[-17, 0], [17, 0], [17, 0]] },
+
+  "_wearing_note": "sameElement = extra share of damage for the moves of an element when he wears 0, 1, 2, 3, 4 things of it. Hat, coat and charm each stop a share of what is left of a hit: strong = its element beats the monster's, plain = no link, weak = the monster's element beats it.",
+  "sameElement": [0, 0, 0.1, 0.15, 0.25],
+  "armor": { "strong": 0.15, "plain": 0.05, "weak": 0 },
+
+  "_start_note": "What he has from the start.",
+  "start": [{ "slot": "staff", "set": "fox", "element": "earth", "grade": 0 }],
+
+  "_drops_note": "chance = of finding something after a win; extraPerMiss is added after every win without a find. ownElement = how often it has the element of the monster, else any of the others. Until he has had staffs of two elements, a win always drops a staff of another element.",
+  "drops": { "chance": 0.55, "extraPerMiss": 0.2, "ownElement": 0.6 }
+}

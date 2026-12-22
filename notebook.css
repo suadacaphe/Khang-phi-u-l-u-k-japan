@@ -1,0 +1,24 @@
+/* Japanese letters in the shape children write them (さ, き, り differ in most fonts). Only kana is in this file. */
+@font-face { font-family: "Kana"; src: url(assets/fonts/klee-one-kana.woff2) format("woff2"); font-weight: 400; unicode-range: U+3041-3096, U+30A1-30FC; }
+/* notebook.html: Bố's notebook on a phone or iPad, outside the game. Colours from the game's paper panels. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #262426; color: #3b2418; font-family: Kana, "Avenir Next", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 920px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 32px; background: #fbf7e0; min-height: 100vh; }
+h1 { margin: 4px 0 8px; font-size: 28px; color: #744528; }
+#hint { margin: 0 0 12px; font-size: 16px; line-height: 1.35; opacity: 0.85; }
+.choose { display: block; position: relative; padding: 14px; border-radius: 10px; background: #8a5a36; color: #fbf7e0; text-align: center; font-size: 20px; font-weight: 600; }
+.choose input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#status { margin: 12px 0; font-size: 16px; font-weight: 600; }
+.notebook { font-size: 16px; line-height: 1.35; }
+.notebook p { margin: 2px 0; }
+.notebook .name { margin-top: 14px; font-size: 20px; font-weight: 600; color: #744528; }
+.notebook .small { font-size: 14px; opacity: 0.8; }
+.words { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 6px; }
+.words th, .words td { padding: 4px 6px; border-bottom: 1px solid #c8a78e66; text-align: left; vertical-align: top; }
+.words th { position: sticky; top: 0; background: #fbf7e0; }
+.words tr.done td { color: #3f7a2a; }
+.words td:nth-child(n+4), .words th { white-space: nowrap; }
+.words tr.pack td { font-weight: 600; }
+.words tr.known td { opacity: 0.55; }
+.words .mark { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 2px solid #744528; background: #fbf7e0; color: #4a2c18; white-space: nowrap; }
+.words tr.known .mark { background: #c8a78e; }

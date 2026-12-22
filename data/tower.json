@@ -1,0 +1,39 @@
+{
+  "_note": "Tháp Thử Thách (js/tower.js): endless floors, one small room each (data/maps/tower.json). Opens with the story flag `opensAfter`; its door is the exit `to-tower` of chimney-town. Nothing here is stored per floor: every floor is worked out from its number.",
+  "opensAfter": "act-2-done",
+  "_daily_note": "New floors (higher than his best) he may clear in one day. Floors he cleared before can be climbed again any day.",
+  "dailyFloors": 10,
+  "_growth_note": "Monsters get stronger on every floor: their own numbers times start x (1 + growth x (floor - 1)). start: the tower opens after Hồi 2, so even floor 1 is not a one-hit monster.",
+  "start": { "hp": 2, "attack": 1.3, "xp": 1 },
+  "growth": { "hp": 0.08, "attack": 0.05, "xp": 0.05 },
+  "_gold_note": "Gold for a cleared floor: base + perFloor x floor.",
+  "gold": { "base": 10, "perFloor": 2 },
+  "_bands_note": "Every bandFloors floors the tower looks like another zone (its ground, battle background, music and monsters), in this order, then the order again with stronger monsters. border = the ground kind round the room (x = wall, ~ = water) in that zone's map. boss = the monster on every last floor of a band.",
+  "bandFloors": 10,
+  "bands": [
+    { "zone": "brook-forest", "border": "~", "boss": "hedgehog-earth" },
+    { "zone": "glow-cave", "border": "x", "boss": "spider-fire" },
+    { "zone": "chimney-town", "border": "x", "boss": "rock-dragon" },
+    { "zone": "red-mine", "border": "x", "boss": "furnace-golem" },
+    { "zone": "rust-castle", "border": "x", "boss": "knight" }
+  ],
+  "_twists_note": "One twist per floor (not on boss floors), picked from the floor number; weight = how often (default 2); firstFloor = the lowest floor it can be on. count = monsters in the room. strength = their HP and attack times this. reward = gold times this. element = all monsters of one element (from any zone). armor = Giáp Chữ layers. echoCharge = right answers before a Tiếng Vọng. alone = his friends rest. treasure = no monster, a chest of gold (gold times treasure). rest = no monster, full HP and mana.",
+  "twists": [
+    { "id": "plain", "name": "Tầng thường", "text": "Một con quái đang chờ.", "weight": 5 },
+    { "id": "giant", "name": "Quái khổng lồ", "text": "Quái to gấp rưỡi, nhiều máu hơn. Thắng được gấp đôi vàng!", "strength": 1.5, "size": 1.5, "reward": 2, "firstFloor": 3 },
+    { "id": "twins", "name": "Hai quái", "text": "Hai con quái canh tầng này.", "count": 2, "firstFloor": 2 },
+    { "id": "element", "name": "Tầng một hệ", "text": "Toàn quái cùng một hệ. Chọn trượng cho khéo!", "element": true, "count": 2, "firstFloor": 4 },
+    { "id": "armor", "name": "Quái có Giáp Chữ", "text": "Quái mang một lớp Giáp Chữ. Trả lời đúng để phá giáp!", "armor": 1, "firstFloor": 5 },
+    { "id": "quick-echo", "name": "Tiếng Vọng nhanh", "text": "Ở tầng này, chỉ cần 2 câu đúng là gọi được Tiếng Vọng.", "echoCharge": 2 },
+    { "id": "alone", "name": "Một mình", "text": "Bạn đồng hành ngồi nghỉ. Khang tự đánh nhé!", "alone": true, "firstFloor": 6 },
+    { "id": "treasure", "name": "Tầng kho báu", "text": "Không có quái, chỉ có một rương báu!", "treasure": 5, "firstFloor": 4, "weight": 1 },
+    { "id": "rest", "name": "Tầng nghỉ", "text": "Đèn tháp hồi đầy máu và mana cho Khang.", "rest": true, "firstFloor": 5, "weight": 1 }
+  ],
+  "_room_note": "Every floor is one room of columns x rows tiles (one screen). places in pixels, feet of each thing: up = the stairs (in the top wall), down = the way out, board = the notice board, chest = on a treasure floor, start = where he comes up, monsters = where 1 or 2 monsters stand.",
+  "room": {
+    "columns": 16, "rows": 12,
+    "places": { "up": [512, 186], "down": [150, 672], "board": [850, 300], "chest": [512, 440], "start": [512, 650], "monsters": [[[512, 420]], [[380, 430], [644, 430]]] }
+  },
+  "_boss_note": "The last floor of every band: its boss, with Giáp Chữ as in a story battle, and a lantern of the tower after it.",
+  "boss": { "name": "Tầng trùm", "text": "Trùm của khu tháp đang chờ!" }
+}

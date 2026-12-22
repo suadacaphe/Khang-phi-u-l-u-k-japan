@@ -1,0 +1,383 @@
+{
+  "_note": "Story of Act 3, joined with acts 1 and 2 into one world (js/acts.js). Only story here: numbers are in data/config.json (a monster may override its tier's numbers), words to learn in data/words.json. Ids are English, everything the boy reads is Vietnamese. NOT in config.acts yet: it joins once its maps and pictures exist (ART-LIST.md, Hồi 3).",
+  "id": "act-3",
+  "name": "Hồi 3",
+  "title": "Hải Đăng Trong Sương",
+
+  "_idea_note": "The fog now rolls in from the sea. At Wind Harbor the sailors forgot the way home, the ferry is stuck and the lighthouse on the island is dark. The voice in the fog seems to come from the lighthouse keeper, Cô Mây, but she is a victim too: a stranger in a grey hood gave her a shell; blowing into it takes sadness away, but fog pours out. Her friend, the whale Bông, lost in a storm, is now wrapped in fog (the boss). Khang calls the whale's name back with a Tiếng Vọng, and Echo the dragon carries the call over the sea. The fog leaves the sea only: the shell still whispers the voice Than heard, and inside it is half a map. The act does not end the fog story.",
+
+  "_after_note": "Act 3 starts once act 2 is done: Bé Tem brings a letter stamped Wind Harbor. Khang walks there by the east road of Chimney Town (a new exit to-harbor of chimney-town, needs port-letter; added with the maps). When this act joins config.acts, act 2's post-chat (Bé Tem, repeat) must get notFlags [\"act-2-done\"] or it hides harbor-letter; post-chat-3 here says his line after that.",
+  "after": "act-2-done",
+  "heroWeapon": "staff",
+
+  "_characters_note": "As in acts 1 and 2. Cánh, a gull chick, is the third friend (wind). Than stays in town (the tower); Yamabiko the dragon only speaks, far away.",
+  "characters": {
+    "gull": { "walk": "gull", "name": "Cánh", "unknownName": "Hải âu con ???", "nameFlag": "gull-joined", "overworld": "gull-wind", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "gull-joined", "element": "wind", "attackLine": "Cánh vỗ cánh phành phạch… Vù! Một luồng gió xoáy bay ra!" },
+    "harbor-master": { "name": "Bác Neo", "portraits": ["neutral", "worried", "happy"] },
+    "net-girl": { "name": "Bé Lưới", "portraits": ["neutral", "worried", "happy"] },
+    "salt-cook": { "name": "Bà Muối", "portraits": ["neutral", "happy"] },
+    "lighthouse-keeper": { "name": "Cô Mây", "unknownName": "Giọng nói trong sương", "nameFlag": "keeper-met", "portraits": ["neutral", "worried", "happy", "sad"] }
+  },
+
+  "_monsters_note": "As in acts 1 and 2. Act 3 monsters are a bit stronger than act 2's. Sea animals and things that forgot their names; all five elements, so every staff has a good day somewhere. background = a battle place of its own (assets/backgrounds), instead of the zone's: the whale is fought from the jetty, at sea.",
+  "monsters": {
+    "gull-lost": {
+      "name": "Hải Âu Con Mắc Lưới", "sprite": "gull-wind", "element": "wind", "tier": "normal",
+      "hp": 260, "attack": 14, "respawns": false,
+      "intro": "“Chíp! Chíp! Gỡ ra! Tên tớ… tên tớ bị lưới quấn mất rồi!”",
+      "win": "Làn sương xám rơi khỏi bộ lông. Chú hải âu con rũ cánh, sạch bong."
+    },
+    "sand-crab": {
+      "name": "Cua Cát", "element": "earth", "tier": "normal", "hp": 290, "attack": 15, "xp": 210,
+      "intro": "Một con cua cát đi ngang, giơ hai càng như muốn đấm bốc!",
+      "win": "Cua Cát tỉnh sương, đi ngang về hang."
+    },
+    "fog-jelly": {
+      "name": "Sứa Sương", "element": "water", "tier": "normal", "hp": 290, "attack": 15, "xp": 210,
+      "intro": "Một con sứa trong veo lơ lửng, bên trong cuộn đầy sương xám!",
+      "win": "Sương bay khỏi Sứa. Nó trong lại như giọt nước, trôi về biển."
+    },
+    "hat-gull": {
+      "name": "Hải Âu Giật Mũ", "element": "wind", "tier": "normal", "hp": 290, "attack": 15, "xp": 210,
+      "intro": "Vút! Một con hải âu sà xuống, nhắm thẳng vào mũ của Khang!",
+      "win": "Hải Âu tỉnh sương, thả lại một cái mũ… của ai đó khác."
+    },
+    "frost-octopus": {
+      "name": "Bạch Tuộc Băng", "element": "ice", "tier": "normal", "hp": 310, "attack": 16, "xp": 220,
+      "intro": "Tám cái xúc tu phủ băng thò ra từ hốc đá… Một con bạch tuộc lạnh cóng!",
+      "win": "Băng tan, Bạch Tuộc thổi bong bóng rồi chui về hốc đá ngủ tiếp."
+    },
+    "puffer-wind": {
+      "name": "Cá Nóc Phồng", "element": "wind", "tier": "normal", "hp": 310, "attack": 16, "xp": 220,
+      "intro": "Cá Nóc hít một hơi thật sâu… PHỒNG to như quả bóng!",
+      "win": "Xì… Cá Nóc xẹp lại, đỏ mặt bơi đi."
+    },
+    "ember-shrimp": {
+      "name": "Tôm Lửa", "element": "fire", "tier": "normal", "hp": 310, "attack": 16, "xp": 220,
+      "intro": "Một con tôm đỏ rực búng tanh tách, nóng như than hồng!",
+      "win": "Tôm Lửa tỉnh sương, nguội dần thành màu cam hiền lành."
+    },
+    "moss-turtle": {
+      "name": "Rùa Đá Rêu", "element": "earth", "tier": "normal", "hp": 330, "attack": 16, "xp": 230,
+      "intro": "Tảng đá phủ rêu bỗng thò đầu ra. Là một con rùa, và nó đang cáu!",
+      "win": "Rùa tỉnh sương, rụt cổ ngủ một giấc dài."
+    },
+    "rusty-crab": {
+      "name": "Cua Vỏ Gỉ", "element": "earth", "tier": "miniBoss", "hp": 360, "attack": 18, "xp": 360, "battleSize": 256,
+      "intro": "Con cua khổng lồ, vỏ gỉ sét, kẹp chặt một chiếc chìa khóa đồng. Ba lớp Giáp Chữ xám như sương!",
+      "win": "Cua Vỏ Gỉ buông càng. Chiếc chìa khóa đồng rơi xuống cát, keng!"
+    },
+    "fog-squid": {
+      "name": "Mực Mù Sương", "element": "ice", "tier": "miniBoss", "hp": 380, "attack": 19, "xp": 380, "battleSize": 256,
+      "intro": "Con mực quấn kín cầu thang hải đăng, phun ra một đám mực… màu sương!",
+      "win": "Mực Mù Sương thả cầu thang ra, chui tọt xuống nước."
+    },
+    "fog-whale": {
+      "name": "Cá Voi Sương", "element": "water", "tier": "boss", "hp": 420, "attack": 20, "xp": 700, "battleSize": 384, "background": "battle-sea",
+      "intro": "Biển dậy sóng. Một con cá voi làm bằng sương nhô lên, hát một bài buồn: “Quên đi… quên hết đi…”",
+      "win": "Sương trên lưng cá voi tan dần. Bên dưới là một con cá voi xanh thật, đôi mắt hiền khô."
+    }
+  },
+
+  "_items_note": "Story items only. The letter brings Khang to the sea; the key opens the ferry; the shell is the clue for act 4 (half a map inside).",
+  "items": {
+    "harbor-letter": { "name": "Lá thư không tên người gửi" },
+    "ferry-key": { "name": "Chìa khóa phà bằng đồng" },
+    "fog-shell": { "name": "Vỏ ốc thì thầm" }
+  },
+
+  "_lanterns_note": "As in acts 1 and 2: names of the memory lanterns, shown when Khang flies.",
+  "lanterns": {
+    "pier-lantern": "Bến Cảng Gió",
+    "market-lantern": "Chợ cá Cảng Gió",
+    "reef-lantern": "Lối xuống Rạn San Hô",
+    "isle-lantern": "Bến phà Đảo Hải Đăng"
+  },
+
+  "_zones_note": "As in acts 1 and 2. Wind Harbor is the hub (people, a shop, the ferry); its piers are safe, monsters walk on the beach. ready stays false until the zone's map and pictures exist.",
+  "zones": [
+    {
+      "id": "wind-harbor", "ready": true, "name": "Cảng Gió",
+      "look": "A sunny fairy-tale fishing harbor: wooden houses on stilts with blue-and-white striped roofs, piers and moored boats with patched sails, fishing nets drying on poles, barrels and crates, a fish market with awnings, a sandy beach, seagulls. Far out at sea, a small island with a dark lighthouse under grey fog.",
+      "people": ["harbor-master", "net-girl", "salt-cook"],
+      "monsters": ["sand-crab", "fog-jelly", "hat-gull"],
+      "guards": [{ "monster": "gull-lost", "spot": "net-pile" }],
+      "restSpots": ["pier-lantern", "market-lantern"],
+      "exits": [
+        { "spot": "to-town", "to": "chimney-town", "needs": [] },
+        { "spot": "to-reef", "to": "coral-reef", "needs": ["gull-joined"], "locked": "Nước lên cao quá. Phải có ai biết lúc nào thủy triều rút mới qua được." },
+        { "spot": "to-isle", "to": "lighthouse-isle", "needs": ["ferry-open"], "locked": "Phà bị khóa xích. Bác Neo nói chìa khóa bị mất rồi." }
+      ]
+    },
+    {
+      "id": "coral-reef", "ready": true, "name": "Rạn San Hô",
+      "look": "A rocky reef at low tide: pink and orange coral, tide pools with starfish, wet black rocks, kelp, shells, shallow turquoise water between paths of sand, a sea cave at the far end where a giant crab lives.",
+      "people": [],
+      "monsters": ["fog-jelly", "frost-octopus", "puffer-wind", "ember-shrimp"],
+      "guards": [{ "monster": "rusty-crab", "spot": "crab-cave" }],
+      "restSpots": ["reef-lantern"],
+      "exits": [{ "spot": "to-harbor", "to": "wind-harbor", "needs": [] }]
+    },
+    {
+      "id": "lighthouse-isle", "ready": true, "name": "Đảo Hải Đăng",
+      "look": "A small windy island in a stormy grey sea: cliffs, tufts of grass bent by the wind, a winding stone path, a tall white-and-red lighthouse with a dark lamp at the top, a little keeper's cottage, rocks with crashing waves.",
+      "people": [],
+      "laterPeople": { "lighthouse-keeper": "keeper-met" },
+      "monsters": ["hat-gull", "frost-octopus", "ember-shrimp", "moss-turtle"],
+      "guards": [{ "monster": "fog-squid", "spot": "lighthouse-stairs" }],
+      "restSpots": ["isle-lantern"],
+      "exits": [{ "spot": "to-harbor", "to": "wind-harbor", "needs": [] }]
+    }
+  ],
+
+  "_goals_note": "As in acts 1 and 2: the last one whose flags are all set is shown.",
+  "goals": [
+    { "flags": [], "text": "Bé Tem có thư cho Khang. Ra quảng trường gặp Bé Tem" },
+    { "flags": ["port-letter"], "text": "Theo đường phía đông thị trấn, ra Cảng Gió" },
+    { "flags": ["harbor-reached"], "text": "Tìm Bác Neo ở bến cảng" },
+    { "flags": ["harbor-asked"], "text": "Hỏi Bé Lưới đường ra Rạn San Hô" },
+    { "flags": ["net-asked"], "text": "Gỡ chú hải âu con ra khỏi đống lưới" },
+    { "flags": ["gull-joined"], "text": "Thủy triều rút rồi! Xuống Rạn San Hô tìm chìa khóa phà" },
+    { "flags": ["has-ferry-key"], "text": "Mang chìa khóa phà về cho Bác Neo" },
+    { "flags": ["ferry-open"], "text": "Đi phà ra Đảo Hải Đăng" },
+    { "flags": ["isle-reached"], "text": "Leo lên hải đăng, nơi có giọng nói trong sương" },
+    { "flags": ["squid-beaten"], "text": "Lên tới phòng đèn trên đỉnh hải đăng" },
+    { "flags": ["whale-named"], "text": "Về Cảng Gió kể cho Bác Neo nghe" },
+    { "flags": ["act-3-done"], "text": "Hết Hồi 3. Chiếc vỏ ốc là của ai?" }
+  ],
+
+  "_scenes_note": "As in acts 1 and 2. A line may have \"still\": a picture in assets/scenes/ (1024x768) shown full screen behind the words until the next still or the end of the scene; every act ends with a few (ART-LIST.md). Only for big moments such as the end of an act, never for everyday quest talk. potion-shop at Bà Muối: the harbor has its own shop, so Khang need not walk back to town.",
+  "scenes": [
+    {
+      "id": "harbor-letter", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["act-2-done"], "notFlags": ["port-letter"],
+      "lines": [
+        { "speaker": "postboy", "portraitMood": "worried", "text": "Anh Khang! Có một lá thư lạ lắm. Không ghi người gửi, chỉ có dấu bưu điện Cảng Gió." },
+        { "text": "Phong bì ướt và mằn mặn. Bên trong chỉ có một dòng chữ run run: “Gửi người tôi đã quên.”" },
+        { "speaker": "knight", "portraitMood": "worried", "text": "Mấy hôm nay sương không đến từ núi nữa. Nó trôi vào từ phía biển." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Vậy mình ra biển! Bọt, Đốm, đi thôi!" },
+        { "speaker": "knight", "portraitMood": "neutral", "text": "Anh ở lại giữ tháp và lò rèn. Đi theo con đường phía đông, qua cây cầu đá là tới cảng." }
+      ],
+      "giveItems": ["harbor-letter"], "setFlags": ["port-letter"]
+    },
+    {
+      "id": "harbor-arrive", "trigger": { "type": "enterZone", "zone": "wind-harbor" },
+      "lines": [
+        { "text": "Gió biển thổi lồng lộng. Cảng Gió có hàng chục chiếc thuyền… mà chiếc nào cũng nằm im ở bến." },
+        { "text": "Ngoài khơi, trên một hòn đảo nhỏ, ngọn hải đăng tối om. Sương xám cuộn quanh nó như một cái khăn." },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Ở đây toàn nước là nước. Đốm hơi sợ…" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Còn tớ thì như về nhà! Đi tìm người trông cảng thôi!" }
+      ],
+      "setFlags": ["harbor-reached"]
+    },
+    {
+      "id": "master-first", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "notFlags": ["harbor-asked"],
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "worried", "text": "Bảy ngày rồi hải đăng không sáng. Thuyền ra khơi là lạc, cứ quay vòng vòng trong sương." },
+        { "speaker": "harbor-master", "portraitMood": "worried", "text": "Đêm nào bác cũng nghe một giọng hát từ ngoài đảo: “Quên đi… quên hết đi…”" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Giọng nói trong sương! Anh Than cũng nghe thấy giọng đó. Bác cho cháu ra đảo với!" },
+        { "speaker": "harbor-master", "portraitMood": "neutral", "text": "Phà bị khóa xích, mà chìa khóa thì mất rồi. Lũ cua dưới Rạn San Hô hay tha đồ sáng về hang lắm." },
+        { "speaker": "harbor-master", "portraitMood": "neutral", "text": "Muốn xuống rạn phải chờ thủy triều rút. Bé Lưới biết rõ giờ nước nhất. Con bé ở bãi phơi lưới đấy." }
+      ],
+      "setFlags": ["harbor-asked"]
+    },
+    {
+      "id": "master-wait", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["harbor-asked"], "notFlags": ["has-ferry-key"], "repeat": true,
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "worried", "text": "Không có chìa khóa thì phà không chạy được đâu cháu." }
+      ]
+    },
+    {
+      "id": "ferry-open", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["has-ferry-key"], "notFlags": ["ferry-open"],
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "happy", "text": "Chìa khóa phà! Cháu lấy được từ con cua gỉ à? Giỏi quá!" },
+        { "text": "Cạch! Sợi xích rơi xuống nước. Chiếc phà nhỏ lắc lư, sẵn sàng ra khơi." },
+        { "speaker": "harbor-master", "portraitMood": "neutral", "text": "Ngoài đảo gió to lắm. Cháu nhớ giữ chặt mũ, và giữ chặt cả tên mình nữa nhé." }
+      ],
+      "takeItems": ["ferry-key"], "setFlags": ["ferry-open"]
+    },
+    {
+      "id": "master-ferry", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["ferry-open"], "notFlags": ["whale-named"], "repeat": true,
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "neutral", "text": "Phà chờ ở cuối bến đấy. Ra đảo cẩn thận nhé cháu." }
+      ]
+    },
+    {
+      "id": "net-ask", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["harbor-asked"], "notFlags": ["net-asked"],
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "worried", "text": "Anh ơi, cứu với! Có một chú hải âu con mắc vào đống lưới của em." },
+        { "speaker": "net-girl", "portraitMood": "worried", "text": "Em lại gần là nó mổ. Người nó phủ toàn sương xám, mắt đỏ hoe." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Nó bị Sương Quên rồi. Để anh thổi sương đi cho nó!" }
+      ],
+      "setFlags": ["net-asked"]
+    },
+    {
+      "id": "net-first", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "notFlags": ["harbor-asked"], "repeat": true,
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "neutral", "text": "Lưới, lưới, lưới… Hôm nay em quên mất cái nút thắt tên là gì. Hình như là… cái nút?" }
+      ]
+    },
+    {
+      "id": "net-pile", "trigger": { "type": "touch", "spot": "net-pile", "zone": "wind-harbor" }, "flags": ["net-asked"], "notFlags": ["gull-joined"], "repeat": true,
+      "lines": [
+        { "text": "Trong đống lưới, một chú hải âu con giãy giụa. Sương xám quấn quanh nó như sợi chỉ rối." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Nhẹ tay thôi Khang. Nó còn bé xíu à." }
+      ],
+      "battle": "gull-lost"
+    },
+    {
+      "id": "net-pile-closed", "trigger": { "type": "touch", "spot": "net-pile", "zone": "wind-harbor" }, "notFlags": ["net-asked"], "repeat": true,
+      "lines": [
+        { "text": "Một đống lưới to tướng. Hình như có gì đó cựa quậy bên trong…" }
+      ]
+    },
+    {
+      "id": "gull-joins", "trigger": { "type": "battleWon", "monster": "gull-lost" },
+      "lines": [
+        { "speaker": "gull", "portraitMood": "worried", "text": "Chíp… Tớ vừa mổ cậu à? Tớ xin lỗi, tớ không nhớ gì hết." },
+        { "speaker": "gull", "portraitMood": "neutral", "text": "Tớ bay lạc trong sương, rơi vào lưới. Mẹ tớ gọi tớ là… là… gì nhỉ?" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Cậu có đôi cánh to nhất mà tớ từng thấy. Gọi là Cánh nhé!" },
+        { "speaker": "gull", "portraitMood": "happy", "text": "CÁNH! Nghe như gió ấy! Cánh biết lúc nào thủy triều rút. Ngay bây giờ đây! Đi thôi!" },
+        { "speaker": "net-girl", "portraitMood": "happy", "text": "Cảm ơn anh! Em nhớ ra rồi, cái nút ấy tên là “nút thòng lọng”!" },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Đội mình giờ có nước, có lửa, có gió. Đủ để nấu một nồi canh rồi!" }
+      ],
+      "setFlags": ["gull-joined"]
+    },
+    {
+      "id": "net-chat", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["gull-joined"], "repeat": true,
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "happy", "text": "Cánh ơi, nhớ bay về chơi với em nhé! Em sẽ dành cho cậu con cá ngon nhất." }
+      ]
+    },
+    {
+      "id": "cook-first", "trigger": { "type": "talk", "who": "salt-cook", "zone": "wind-harbor" }, "notFlags": ["cook-met"],
+      "lines": [
+        { "speaker": "salt-cook", "portraitMood": "neutral", "text": "Bà nấu canh cá ba mươi năm, hôm qua bỏ đường thay muối. Cả cảng uống xong cười như mếu." },
+        { "speaker": "salt-cook", "portraitMood": "happy", "text": "Bà còn bán thuốc hồi sức cho thủy thủ. Bình này bà dán nhãn kỹ rồi, cháu yên tâm." }
+      ],
+      "setFlags": ["cook-met"], "opens": "potion-shop"
+    },
+    {
+      "id": "cook-work", "trigger": { "type": "talk", "who": "salt-cook", "zone": "wind-harbor" }, "repeat": true,
+      "lines": [
+        { "speaker": "salt-cook", "portraitMood": "happy", "text": "Đi biển phải mang thuốc. Lấy gì nào cháu?" }
+      ],
+      "opens": "potion-shop"
+    },
+    {
+      "id": "reef-arrive", "trigger": { "type": "enterZone", "zone": "coral-reef" },
+      "lines": [
+        { "text": "Nước rút xa tít, để lộ một khu vườn san hô hồng, cam, tím. Những vũng nước nhỏ lấp lánh sao biển." },
+        { "speaker": "gull", "portraitMood": "determined", "text": "Hang của con cua gỉ ở cuối rạn! Mình phải nhanh lên trước khi nước lên!" }
+      ],
+      "setFlags": ["reef-entered"]
+    },
+    {
+      "id": "crab-cave", "trigger": { "type": "touch", "spot": "crab-cave", "zone": "coral-reef" }, "notFlags": ["has-ferry-key"], "repeat": true,
+      "lines": [
+        { "text": "Trong hang tối, cái gì đó lấp lánh: một chiếc chìa khóa đồng, kẹp chặt trong một cái càng khổng lồ." },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Cái càng to hơn cả tớ…" }
+      ],
+      "battle": "rusty-crab"
+    },
+    {
+      "id": "crab-beaten", "trigger": { "type": "battleWon", "monster": "rusty-crab" },
+      "lines": [
+        { "text": "Cua Vỏ Gỉ thở phì phò, đẩy chiếc chìa khóa về phía Khang." },
+        { "text": "“Không phải ta lấy… Có người cho ta. Một người mặc áo choàng xám, đi thuyền ngang qua, vừa đi vừa hát.”" },
+        { "text": "“Họ nói: giữ lấy đồ sáng này, rồi ngươi sẽ quên hết những điều buồn.”" },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Áo choàng xám… Vậy là có người đi khắp nơi, gieo sương cho mọi người." },
+        { "speaker": "bubble", "portraitMood": "neutral", "text": "Mang chìa khóa về cho Bác Neo đã. Rồi mình ra đảo hỏi cho ra lẽ!" }
+      ],
+      "giveItems": ["ferry-key"], "setFlags": ["has-ferry-key"]
+    },
+    {
+      "id": "isle-arrive", "trigger": { "type": "enterZone", "zone": "lighthouse-isle" },
+      "lines": [
+        { "text": "Phà cập bến. Gió ở đây thổi mạnh đến nỗi Cánh phải nấp vào sau lưng Khang." },
+        { "text": "Từ trên đỉnh hải đăng, một giọng hát bay xuống, nhẹ như sương: “Quên đi… quên hết đi…”" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Đúng giọng đó rồi. Lên thôi!" }
+      ],
+      "setFlags": ["isle-reached"]
+    },
+    {
+      "id": "squid-stairs", "trigger": { "type": "touch", "spot": "lighthouse-stairs", "zone": "lighthouse-isle" }, "notFlags": ["squid-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Một con mực khổng lồ quấn tám cái vòi quanh cầu thang hải đăng. Nó trợn mắt nhìn xuống." }
+      ],
+      "battle": "fog-squid"
+    },
+    {
+      "id": "squid-beaten", "trigger": { "type": "battleWon", "monster": "fog-squid" },
+      "lines": [
+        { "speaker": "gull", "portraitMood": "happy", "text": "Cầu thang trống rồi! Lên phòng đèn thôi, Cánh bay trước!" }
+      ],
+      "setFlags": ["squid-beaten"]
+    },
+    {
+      "id": "keeper-meet", "trigger": { "type": "touch", "spot": "lamp-room", "zone": "lighthouse-isle" }, "flags": ["squid-beaten"], "notFlags": ["whale-named"], "repeat": true,
+      "lines": [
+        { "text": "Trên phòng đèn, một cô gái ngồi bên ngọn đèn tắt, tay cầm một chiếc vỏ ốc xám. Cô thổi vào đó, và sương tuôn ra." },
+        { "speaker": "lighthouse-keeper", "portraitMood": "sad", "text": "Đừng lại gần… Thổi vào vỏ ốc này thì cô hết buồn. Cô không muốn nhớ nữa." },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Cô buồn chuyện gì ạ?" },
+        { "speaker": "lighthouse-keeper", "portraitMood": "sad", "text": "Bông. Bạn thân nhất của cô, một con cá voi. Nó bơi lạc trong cơn bão, rồi không về nữa." },
+        { "text": "Ngoài biển, sóng bỗng dựng đứng. Một con cá voi làm bằng sương nhô lên, cất tiếng hát buồn." },
+        { "speaker": "lighthouse-keeper", "portraitMood": "worried", "text": "Bông?! Không… Sương của cô đã bọc lấy nó rồi!" },
+        { "text": "Khang lao xuống cầu tàu dưới chân hải đăng. Cá voi đã ở ngay trước mặt, giữa những con sóng!" }
+      ],
+      "setFlags": ["keeper-met"], "battle": "fog-whale"
+    },
+    {
+      "id": "whale-named", "trigger": { "type": "battleWon", "monster": "fog-whale" },
+      "lines": [
+        { "text": "Cá voi yếu dần, nhưng vẫn chưa nhớ ra mình là ai. Nó nhìn quanh, ngơ ngác." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Tiếng Vọng! Mọi người hét to cùng tớ nhé: BÔNG ƠI!" },
+        { "text": "Tiếng gọi bay xa, xa mãi. Rồi từ phía ngọn núi tít tắp, một tiếng gầm vang lại, to gấp trăm lần:" },
+        { "speaker": "rock-dragon", "text": "BÔNG… ƠI… ƠI… ƠI…!" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Bác Rồng Yamabiko! Bác nghe thấy mình!" },
+        { "text": "Cá voi phun một vòi nước thật cao. Sương trên lưng nó vỡ tan thành cầu vồng." },
+        { "speaker": "lighthouse-keeper", "portraitMood": "happy", "text": "Bông! Bông nhớ ra rồi! Cô cũng nhớ ra rồi… cả những ngày vui nữa." },
+        { "speaker": "lighthouse-keeper", "portraitMood": "neutral", "text": "Cô cứ tưởng quên nỗi buồn là hết đau. Nhưng quên buồn thì cũng quên luôn cả Bông." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Ai đưa cái vỏ ốc này cho cô ạ?" },
+        { "speaker": "lighthouse-keeper", "portraitMood": "worried", "text": "Một người đội mũ trùm xám, giọng rất êm. Họ nói: thổi vào đây là hết buồn. Cô chưa từng thấy mặt họ." },
+        { "text": "Khang áp vỏ ốc vào tai. Từ sâu bên trong, giọng nói ấy thì thầm: “Quên đi… quên hết đi…”" },
+        { "text": "Trong lòng vỏ ốc có khắc một nửa tấm bản đồ: một ngọn núi lộn ngược, và một ngôi sao không có tên." },
+        { "speaker": "gull", "portraitMood": "worried", "text": "Vậy người áo choàng xám vẫn còn ở đâu đó ngoài kia…" },
+        { "text": "Cô Mây thắp lại ngọn hải đăng. Ánh sáng quét qua mặt biển, và sương lùi xa dần, xa dần." }
+      ],
+      "giveItems": ["fog-shell"], "setFlags": ["whale-named"]
+    },
+    {
+      "id": "keeper-chat", "trigger": { "type": "talk", "who": "lighthouse-keeper", "zone": "lighthouse-isle" }, "flags": ["whale-named"], "repeat": true,
+      "lines": [
+        { "speaker": "lighthouse-keeper", "portraitMood": "happy", "text": "Tối nào Bông cũng bơi qua chào cô. Đèn sáng là nó tìm được đường về." }
+      ]
+    },
+    {
+      "id": "act-3-ending", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["whale-named"], "notFlags": ["act-3-done"],
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "happy", "text": "Hải đăng sáng rồi! Đêm qua thuyền về đủ cả, không chiếc nào lạc!" },
+        { "still": "act-3-end-1", "text": "Đêm ấy, ngọn hải đăng trên đảo sáng trở lại. Sương xám tan dần, từng chiếc thuyền lần theo ánh đèn vàng về cảng." },
+        { "still": "act-3-end-2", "text": "Dưới chân hải đăng, Bông trồi lên phun một vòi nước thật cao. Cô Mây vẫy tay, và cá voi bơi một vòng chào rồi lặn về phía biển xa." },
+        { "still": "act-3-end-3", "text": "Sáng hôm sau, Khang ngồi ở đầu cầu tàu với các bạn. Trong tay là chiếc vỏ ốc và nửa tấm bản đồ cũ." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Sương mới chỉ tan ở biển thôi. Có một người áo choàng xám đi khắp nơi, cho mọi người những món đồ thì thầm." },
+        { "speaker": "harbor-master", "portraitMood": "worried", "text": "Ngọn núi lộn ngược… Hồi trẻ bác nghe thủy thủ già kể, nó ở tận cuối bản đồ. Nhưng chưa ai tìm thấy nửa còn lại." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Thì mình đi tìm! Đội mình có nước, lửa, gió, và một cái tên chẳng ai lấy được!" },
+        { "text": "Xa xa trên một mỏm đá, có bóng ai trùm áo xám đứng nhìn theo… rồi biến mất trong sương." },
+        { "text": "HẾT HỒI 3. Chiếc vỏ ốc là của ai?" }
+      ],
+      "setFlags": ["act-3-done"]
+    },
+    {
+      "id": "master-chat", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["act-3-done"], "repeat": true,
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "happy", "text": "Hải đăng sáng rồi, thuyền về đủ cả. Bác đếm ba lần rồi, không thiếu chiếc nào!" }
+      ]
+    },
+    {
+      "id": "post-chat-3", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["port-letter"], "repeat": true,
+      "lines": [
+        { "speaker": "postboy", "portraitMood": "happy", "text": "Có thư nào gửi ra biển, em đưa liền cho anh!" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "_note": "Story of Act 1. Only story here: numbers are in data/config.json, words to learn in data/words.json. Ids are English, everything the boy reads is Vietnamese.",
+  "id": "act-1",
+  "name": "Hồi 1",
+  "title": "Ngọn Núi Quên Tên",
+
+  "_idea_note": "The Forgetting Fog (Sương Quên) steals names. An animal that forgets its name turns into a grumpy monster; beating it only blows the fog off. The Old Tongue (Tiếng Cổ) is Japanese: the four elements obey it. Word armor (Giáp Chữ) is made of stolen words. Monsters come back because the fog drifts back.",
+
+  "startZone": "brook-forest",
+  "heroWeapon": "staff",
+
+  "_characters_note": "walk = walking sheet on the map (assets/characters/friends/<walk>.png, rows down/left/right/up as Khang's); without it the friend uses its overworld picture. portraits = the moods that have a picture (file <id>-<mood>.png). laterName = { flag, name }: the name once that flag is set. follows = walks behind Khang and fights beside him once this flag is set (needs element and attackLine; overworld = picture name on the map and in battle). unknownName = shown instead of name until the flag nameFlag is set. No portraits = the box shows only the name.",
+  "characters": {
+    "hero": { "name": "Khang", "portraits": ["neutral", "happy", "worried", "determined"] },
+    "bubble": { "walk": "bubble", "name": "Bọt", "overworld": "slime-water", "portraits": ["neutral", "happy", "worried"], "follows": "bubble-joined", "element": "water", "attackLine": "Bọt phồng má… Ợ! Một quả bóng nước bay ra!" },
+    "elder": { "name": "Bà Lá", "portraits": ["neutral", "happy", "worried"] },
+    "smith": { "name": "Chú Đe", "portraits": ["neutral", "worried"] },
+    "girl": { "name": "Bé Na", "unknownName": "Cô bé ???", "nameFlag": "girl-name-found", "portraits": ["happy", "worried"] },
+    "mole": { "name": "Bác Chũi", "portraits": ["neutral", "happy"] },
+    "rock-dragon": { "name": "Rồng Đá", "unknownName": "???", "nameFlag": "dragon-met", "laterName": { "flag": "dragon-named", "name": "Rồng Yamabiko" }, "portraits": [] }
+  },
+
+  "_monsters_note": "tier = a row of monsterTiers in data/config.json; any number written here replaces the one from the tier. sprite = picture name when it is not the id. intro / win = shown at the start and end of the battle.",
+  "monsters": {
+    "bubble": {
+      "name": "Slime Cáu Kỉnh", "sprite": "slime-water", "element": "water", "tier": "normal",
+      "hp": 110, "respawns": false,
+      "intro": "“Đứng lại! Đây là vũng nước của… của… của ai ấy nhỉ?”",
+      "win": "Làn sương xám bay khỏi người Slime. Nó chớp mắt ngơ ngác."
+    },
+    "slime-water": {
+      "name": "Slime Nước", "element": "water", "tier": "normal", "hp": 135, "attack": 9,
+      "intro": "Slime Nước nhảy tõm ra chặn đường!",
+      "win": "Slime Nước tỉnh sương, lạch bạch về suối."
+    },
+    "fox-fire": {
+      "name": "Cáo Đuôi Lửa", "element": "fire", "tier": "normal",
+      "intro": "Cáo Đuôi Lửa quên mất mình hiền, gầm gừ lao tới!",
+      "win": "Cáo Đuôi Lửa tỉnh sương, vẫy đuôi xin lỗi."
+    },
+    "squirrel-wind": {
+      "name": "Sóc Lốc Xoáy", "element": "wind", "tier": "normal",
+      "intro": "Sóc Lốc Xoáy quay tít: “Hạt dẻ của tớ đâu? Cậu lấy hả?”",
+      "win": "Sóc tỉnh sương. Hạt dẻ nằm ngay trong má nó!"
+    },
+    "hedgehog-earth": {
+      "name": "Nhím Khiên Đá", "element": "earth", "tier": "miniBoss",
+      "intro": "Nhím cuộn tròn sau ba lớp Giáp Chữ!",
+      "win": "Giáp Chữ vỡ tan. Những cái tên bị nhốt bay vút lên trời!"
+    },
+    "bat-wind": {
+      "name": "Dơi Gió Hú", "element": "wind", "tier": "normal", "hp": 200, "attack": 11, "xp": 140,
+      "intro": "Dơi Gió Hú bay lộn ngược… à không, dơi vốn thế mà!",
+      "win": "Dơi Gió Hú tỉnh sương, treo mình lên trần ngủ tiếp."
+    },
+    "mushroom-earth": {
+      "name": "Nấm Lầm Lì", "element": "earth", "tier": "normal", "hp": 200, "attack": 11, "xp": 140,
+      "intro": "Một cây nấm đứng dậy. Trông nó không vui chút nào!",
+      "win": "Nấm Lầm Lì tỉnh sương, ngồi xuống làm nấm."
+    },
+    "frog-ice": {
+      "name": "Ếch Sương Giá", "element": "ice", "tier": "normal", "hp": 200, "attack": 11, "xp": 140, "mapSize": 80, "battleSize": 160,
+      "intro": "Ếch Sương Giá phồng má. Hơi lạnh phả ra buốt cả mũi!",
+      "win": "Ếch Sương Giá tỉnh sương, nhảy tõm xuống hồ."
+    },
+    "spider-fire": {
+      "name": "Nhện Than Hồng", "element": "fire", "tier": "miniBoss", "hp": 240, "attack": 15,
+      "intro": "Nhện Than Hồng giăng ba lớp Giáp Chữ đỏ rực!",
+      "win": "Mạng nhện cháy rụi. Những cái tên bị nhốt bay vút ra ngoài!"
+    },
+    "rock-dragon": {
+      "name": "Rồng Đá", "element": "earth", "tier": "boss", "hp": 260, "attack": 14, "xp": 400, "battleSize": 320,
+      "intro": "“TA LÀ… TA LÀ AI?” Cả ngọn núi rung lên!",
+      "win": "Lớp sương cuối cùng tan đi. Rồng Đá từ từ nằm xuống."
+    }
+  },
+
+  "_items_note": "Story items only, no numbers. The four letter stones spell the dragon's name: やまびこ (yamabiko, mountain echo).",
+  "items": {
+    "stone-ya": { "name": "Đá chữ や" },
+    "stone-ma": { "name": "Đá chữ ま" },
+    "stone-bi": { "name": "Đá chữ び" },
+    "stone-ko": { "name": "Đá chữ こ" },
+    "mole-glasses": { "name": "Kính của Bác Chũi" }
+  },
+
+  "_lanterns_note": "Names of the memory lanterns (restSpots of the zones), shown when Khang flies from one lantern to another. He can fly only to lanterns he has stood by.",
+  "lanterns": {
+    "village-lantern": "Làng Suối Reo, cạnh lò rèn Chú Đe",
+    "forest-lantern": "Giữa rừng",
+    "cave-lantern": "Cửa hang, chỗ Bác Chũi",
+    "north-lantern": "Hang phía bắc",
+    "web-lantern": "Trước lưới nhện",
+    "peak-lantern": "Đỉnh núi, lối lên từ hang",
+    "ring-lantern": "Trước vòng đá cổ"
+  },
+
+  "_zones_note": "In order. ready = its map and pictures are there; if not, Khang is told to come back later. monsters = normal monsters that walk around. guards = story monsters standing at a spot, gone once beaten. needs = flags that open an exit; locked = what Khang says before that. Rest points are memory lanterns (Đèn Nhớ): full HP, and where he wakes up after losing. Maps come later and must have every spot named here.",
+  "zones": [
+    {
+      "id": "brook-forest", "ready": true, "name": "Rừng Suối Reo", "look": "A corner of the village (two houses, a forge) beside a brook, then green forest with grey fog between the trees.",
+      "people": ["elder", "smith", "girl"],
+      "monsters": ["slime-water", "fox-fire", "squirrel-wind"],
+      "guards": [{ "monster": "bubble", "spot": "forest-gate" }, { "monster": "hedgehog-earth", "spot": "old-bridge" }],
+      "restSpots": ["village-lantern", "forest-lantern"],
+      "exits": [
+        { "spot": "to-cave", "to": "glow-cave", "needs": ["cave-open"], "locked": "Mình nên về làng gặp Bà Lá trước đã." },
+        { "spot": "to-town", "to": "chimney-town", "needs": ["act-1-done"], "locked": "Đường này dẫn lên Thị Trấn Ống Khói. Nhưng làng mình còn đang cần mình!" }
+      ]
+    },
+    {
+      "id": "glow-cave", "ready": true, "name": "Hang Nấm Sáng", "look": "A dark blue cave lit by glowing mushrooms, with threads of ember-red web near the end.",
+      "people": ["mole"],
+      "monsters": ["slime-water", "bat-wind", "mushroom-earth", "frog-ice"],
+      "guards": [{ "monster": "spider-fire", "spot": "web-gate" }],
+      "restSpots": ["cave-lantern", "north-lantern", "web-lantern"],
+      "exits": [
+        { "spot": "to-forest", "to": "brook-forest", "needs": [] },
+        { "spot": "to-peak", "to": "echo-peak", "needs": ["spider-beaten", "has-stone-ma"], "locked": "Còn thiếu một viên đá chữ. Bác Chũi có biết gì không nhỉ?" }
+      ]
+    },
+    {
+      "id": "echo-peak", "ready": true, "name": "Đỉnh Núi Im Lặng", "look": "A bare rocky mountain top above the clouds, golden evening light, a ring of old standing stones.",
+      "people": [],
+      "monsters": ["frog-ice", "bat-wind", "mushroom-earth", "fox-fire"],
+      "guards": [{ "monster": "rock-dragon", "spot": "stone-ring" }],
+      "restSpots": ["peak-lantern", "ring-lantern"],
+      "exits": [{ "spot": "to-cave", "to": "glow-cave", "needs": [] }]
+    }
+  ],
+
+  "_goals_note": "The line at the top of the screen. The last one whose flags are all set is shown.",
+  "goals": [
+    { "flags": [], "text": "Tìm Bà Lá hỏi xem chuyện gì xảy ra" },
+    { "flags": ["has-staff"], "text": "Đi vào rừng" },
+    { "flags": ["bubble-joined"], "text": "Tìm kẻ giữ những cái tên ở cây cầu cũ" },
+    { "flags": ["hedgehog-beaten"], "text": "Về làng báo tin cho cô bé" },
+    { "flags": ["girl-name-found"], "text": "Hỏi Bà Lá về viên đá chữ" },
+    { "flags": ["cave-open"], "text": "Đi qua cầu cũ, vào Hang Nấm Sáng" },
+    { "flags": ["cave-entered"], "text": "Hỏi chuyện người đứng cạnh Đèn Nhớ" },
+    { "flags": ["mole-met"], "text": "Tìm kính cho Bác Chũi: lũ dơi đã lấy mất" },
+    { "flags": ["has-glasses"], "text": "Trả kính cho Bác Chũi" },
+    { "flags": ["has-stone-ma"], "text": "Vượt qua Nhện Than Hồng" },
+    { "flags": ["has-stone-ma", "spider-beaten"], "text": "Leo lên Đỉnh Núi Im Lặng" },
+    { "flags": ["peak-reached"], "text": "Tìm kẻ đang gầm trên đỉnh núi" },
+    { "flags": ["dragon-named"], "text": "Về làng Suối Reo" },
+    { "flags": ["act-1-done"], "text": "Hết Hồi 1!" }
+  ],
+
+  "_scenes_note": "On a trigger, play the first scene in this list that matches. trigger: enterZone (zone), talk (who, zone), touch (spot, zone), battleWon (monster). flags = must be set, notFlags = must not be set. A scene plays once, unless repeat is true. Lines: no speaker = the storyteller. Afterwards: setFlags, giveItems, takeItems, battle (starts at once), opens (\"workshop\" = Chú Đe's forge and shop), goToZone.",
+  "scenes": [
+    {
+      "id": "opening", "trigger": { "type": "enterZone", "zone": "brook-forest" },
+      "lines": [
+        { "text": "Sáng nay, làng Suối Reo im lặng lạ lùng. Một làn sương xám trôi xuống từ ngọn núi." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Ơ, gà không gáy à? Hay là nó… quên gáy?" },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Sương gì mà lạ thế. Mình đi tìm Bà Lá hỏi xem!" }
+      ]
+    },
+
+    {
+      "id": "elder-ending", "trigger": { "type": "talk", "who": "elder", "zone": "brook-forest" }, "flags": ["dragon-named"],
+      "lines": [
+        { "speaker": "elder", "portraitMood": "happy", "text": "Khang! Sương tan rồi! Bà nhớ lại hết rồi, cả chỗ giấu hũ kẹo nữa." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Kẹo á? Cháu tên là Bọt, cháu rất ngoan, cháu ăn được mười cái!" },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Bà ơi, có người cố tình lấy tên của Rồng. Một hiệp sĩ mặc giáp sắt." },
+        { "speaker": "smith", "portraitMood": "worried", "text": "Giáp sắt? Cháu có thấy… dấu búa hình ngôi sao trên giáp không?" },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Rồng có kể. Sao chú biết ạ?" },
+        { "speaker": "smith", "portraitMood": "worried", "text": "Vì đó là búa của chú. Chính tay chú đã rèn bộ giáp ấy." },
+        { "text": "Phía xa, trên đường lên Thị Trấn Ống Khói, ống khói của Lò Rèn Cũ bỏ hoang bỗng bốc khói." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Bọt ơi, ăn kẹo nhanh lên. Mình lại sắp lên đường rồi!" },
+        { "text": "HẾT HỒI 1. Hiệp Sĩ Không Tên đang chờ ở Lò Rèn Cũ…" }
+      ],
+      "setFlags": ["act-1-done"]
+    },
+    {
+      "id": "elder-letter-stone", "trigger": { "type": "talk", "who": "elder", "zone": "brook-forest" }, "flags": ["girl-name-found"],
+      "lines": [
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Bà ơi, trong Giáp Chữ rơi ra viên đá này. Trên đá có chữ や." },
+        { "speaker": "elder", "portraitMood": "worried", "text": "Đá tên! Ngày xưa, ai canh giữ ngọn núi thì có tên khắc trên đá." },
+        { "speaker": "elder", "portraitMood": "neutral", "text": "Tên vỡ ra thì người canh núi quên mình là ai. Thế nên sương mới tràn xuống." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Vậy cháu sẽ tìm đủ các chữ, rồi trả tên cho người ấy!" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Đá… đá có chữ á? Tớ chưa thấy viên nào hết. Thật đấy. Ợ!" },
+        { "text": "Trong bụng Bọt có tiếng “cạch” rất khẽ." },
+        { "speaker": "elder", "portraitMood": "happy", "text": "Qua cây cầu cũ là Hang Nấm Sáng, đường lên núi đó. Đi cẩn thận nhé!" }
+      ],
+      "setFlags": ["cave-open"]
+    },
+    {
+      "id": "elder-first", "trigger": { "type": "talk", "who": "elder", "zone": "brook-forest" }, "notFlags": ["has-staff"],
+      "lines": [
+        { "speaker": "elder", "portraitMood": "worried", "text": "Khang đấy à? Đưa bà cái… cái… cái để múc canh ấy!" },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Cái muôi ạ? Bà đang cầm nó mà!" },
+        { "speaker": "elder", "portraitMood": "worried", "text": "Đấy, bà quên mất tên nó. Đây là Sương Quên. Nó lấy đi tên của mọi thứ." },
+        { "speaker": "elder", "portraitMood": "worried", "text": "Thú rừng quên mình là ai nên hóa dữ. Chỉ Tiếng Cổ mới thổi được sương đi." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Tiếng Cổ? Có phải mấy chữ lạ trong cuốn sổ của cháu không? Ví dụ như… HAPPA!" },
+        { "text": "Vù! Một chiếc lá bay vút lên, xoay ba vòng rồi đậu xuống mũi Bà Lá." },
+        { "speaker": "elder", "portraitMood": "happy", "text": "Trời ơi! Gió nghe lời cháu! Nước, lửa, gió, đất đều nghe Tiếng Cổ." },
+        { "speaker": "elder", "portraitMood": "happy", "text": "Cầm lấy cây trượng hệ Đất này. Nó từng là… ờm… cán chổi. Nhưng là cán chổi rất oai!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Cháu sẽ vào rừng tìm xem ai đang lấy những cái tên!" }
+      ],
+      "setFlags": ["has-staff"]
+    },
+    {
+      "id": "elder-chat-fog", "trigger": { "type": "talk", "who": "elder", "zone": "brook-forest" }, "notFlags": ["dragon-named"], "repeat": true,
+      "lines": [
+        { "speaker": "elder", "portraitMood": "neutral", "text": "Mệt thì đến bên Đèn Nhớ nghỉ nhé. Sương không dám lại gần đèn đâu." }
+      ]
+    },
+    {
+      "id": "elder-chat-clear", "trigger": { "type": "talk", "who": "elder", "zone": "brook-forest" }, "flags": ["act-1-done"], "repeat": true,
+      "lines": [
+        { "speaker": "elder", "portraitMood": "happy", "text": "Hũ kẹo bà giấu chỗ mới rồi. Đừng nói cho Bọt biết nhé!" }
+      ]
+    },
+
+    {
+      "id": "smith-opens", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "notFlags": ["dragon-named"],
+      "lines": [
+        { "speaker": "smith", "portraitMood": "worried", "text": "Chú đang tìm cái… cái cốc-cốc. Cái để đập cốc cốc ấy!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Cái búa ạ? Chú đang ngồi lên nó kìa!" },
+        { "speaker": "smith", "portraitMood": "neutral", "text": "À! Thảo nào ghế hôm nay cứng thế. Có búa là chú mở lò được rồi!" },
+        { "speaker": "smith", "portraitMood": "neutral", "text": "Cháu nhặt được hai món cùng loại, cùng bậc thì mang đến, chú ghép thành một món xịn hơn." },
+        { "speaker": "smith", "portraitMood": "neutral", "text": "Đồ thừa chú mua, đồ hay chú bán. Riêng tiếng “cốc cốc” thì miễn phí!" }
+      ],
+      "opens": "workshop"
+    },
+    {
+      "id": "smith-chat-clear", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "flags": ["dragon-named"],
+      "lines": [
+        { "speaker": "smith", "portraitMood": "worried", "text": "Bộ giáp ấy… Chú cứ tưởng nó đã mất từ lâu rồi." }
+      ]
+    },
+    {
+      "id": "smith-work", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "repeat": true,
+      "lines": [
+        { "speaker": "smith", "portraitMood": "neutral", "text": "Khang đấy à? Lò đang đỏ, vào đây!" }
+      ],
+      "opens": "workshop"
+    },
+
+    {
+      "id": "girl-name-back", "trigger": { "type": "talk", "who": "girl", "zone": "brook-forest" }, "flags": ["hedgehog-beaten"], "notFlags": ["girl-name-found"],
+      "lines": [
+        { "text": "Một đốm sáng nhỏ bay theo Khang từ khu rừng. Nó đậu xuống tay cô bé." },
+        { "speaker": "girl", "portraitMood": "worried", "text": "Ấm quá… Em… em tên là…" },
+        { "speaker": "girl", "portraitMood": "happy", "text": "NA! Em tên là Na! Em nhớ ra rồi! Na Na Na!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Chào Na! Tên em hay lắm!" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Tớ không khóc đâu. Tớ là slime, tớ lúc nào cũng ướt thế này mà." }
+      ],
+      "setFlags": ["girl-name-found"]
+    },
+    {
+      "id": "girl-chat-lost", "trigger": { "type": "talk", "who": "girl", "zone": "brook-forest" }, "notFlags": ["hedgehog-beaten"], "repeat": true,
+      "lines": [
+        { "speaker": "girl", "portraitMood": "worried", "text": "Anh ơi, em tên là gì ạ? Em hỏi mọi người, mà ai cũng quên mất rồi." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Anh cũng không nhớ nữa… Nhưng anh sẽ tìm lại tên cho em. Anh hứa!" }
+      ]
+    },
+    {
+      "id": "girl-chat-found", "trigger": { "type": "talk", "who": "girl", "zone": "brook-forest" }, "flags": ["girl-name-found"], "repeat": true,
+      "lines": [
+        { "speaker": "girl", "portraitMood": "happy", "text": "Em viết tên lên cửa, lên ghế, lên cả con gà rồi. Không quên được nữa đâu!" }
+      ]
+    },
+
+    {
+      "id": "bubble-blocks-gate", "trigger": { "type": "touch", "spot": "forest-gate", "zone": "brook-forest" }, "flags": ["has-staff"], "notFlags": ["bubble-joined"], "repeat": true,
+      "lines": [
+        { "text": "Một cục nước tròn vo nhảy ra giữa đường, mặt cau có." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Người nó phủ đầy sương. Gọi đúng Tiếng Cổ thì sương sẽ bay đi!" }
+      ],
+      "battle": "bubble"
+    },
+    {
+      "id": "gate-without-staff", "trigger": { "type": "touch", "spot": "forest-gate", "zone": "brook-forest" }, "notFlags": ["has-staff"], "repeat": true,
+      "lines": [
+        { "speaker": "hero", "portraitMood": "worried", "text": "Sương dày quá! Mình phải hỏi Bà Lá trước đã." }
+      ]
+    },
+    {
+      "id": "bubble-joins", "trigger": { "type": "battleWon", "monster": "bubble" },
+      "lines": [
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Ơ… tớ vừa cáu à? Tớ xin lỗi! Tớ tên là… tớ tên là…" },
+        { "text": "Cục nước nghĩ căng quá, thổi ra một cái bong bóng. Bụp!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Hay tớ gọi cậu là Bọt nhé?" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "BỌT! Tớ có tên rồi! Tớ sẽ đi theo cậu tới cùng trời cuối đất!" },
+        { "speaker": "bubble", "portraitMood": "neutral", "text": "Tớ biết ai giữ những cái tên. Một con nhím to đùng, ở cây cầu cũ. Ợ!" },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Trong bụng cậu có gì kêu “cạch” thế?" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Không có gì! Đi thôi, đi thôi!" }
+      ],
+      "setFlags": ["bubble-joined"]
+    },
+
+    {
+      "id": "hedgehog-meets", "trigger": { "type": "touch", "spot": "old-bridge", "zone": "brook-forest" }, "flags": ["bubble-joined"], "notFlags": ["hedgehog-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Một con nhím khổng lồ nằm chắn cầu. Quanh người nó, những con chữ xếp thành áo giáp." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Giáp Chữ đấy! Nó làm từ những cái tên bị lấy cắp!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Ba lớp giáp, ba từ. Gọi đúng từ nào là vỡ lớp đó. Lên nào!" }
+      ],
+      "battle": "hedgehog-earth"
+    },
+    {
+      "id": "hedgehog-freed", "trigger": { "type": "battleWon", "monster": "hedgehog-earth" },
+      "lines": [
+        { "text": "Nhím tỉnh sương. Hóa ra nó hiền khô, chỉ hơi nhiều gai." },
+        { "text": "Một viên đá lăn ra từ đám gai. Trên đá khắc chữ や." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Chữ や? Đây là một mẩu của cái tên nào đó…" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Nhìn kìa! Có đốm sáng đang bay theo cậu. Chắc là tên của cô bé trong làng!" }
+      ],
+      "setFlags": ["hedgehog-beaten"], "giveItems": ["stone-ya"]
+    },
+
+    {
+      "id": "cave-enter", "trigger": { "type": "enterZone", "zone": "glow-cave" },
+      "lines": [
+        { "text": "Trong hang tối, hàng trăm cây nấm phát sáng như những ngôi sao nhỏ." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Tớ không sợ tối. Tớ chỉ đứng sau lưng cậu để… bảo vệ lưng cậu thôi." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Ừ, cảm ơn vệ sĩ Bọt nhé!" }
+      ],
+      "setFlags": ["cave-entered"]
+    },
+    {
+      "id": "mole-gives-stone", "trigger": { "type": "talk", "who": "mole", "zone": "glow-cave" }, "flags": ["has-glasses"], "notFlags": ["has-stone-ma"],
+      "lines": [
+        { "speaker": "mole", "portraitMood": "happy", "text": "Kính của bác! Ôi, sáng quá! Ơ… cháu không phải là cây nấm à?" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Dạ không, cháu là Khang ạ." },
+        { "speaker": "mole", "portraitMood": "happy", "text": "Thế còn cái bánh bác gặm từ sáng… Trời đất, là một viên đá! Có chữ ま này." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Bác gặm đá cả buổi sáng á? Răng bác xịn thật!" },
+        { "speaker": "mole", "portraitMood": "happy", "text": "Cho cháu đấy. Đường lên đỉnh núi ở cuối hang, sau đám mạng nhện đỏ." }
+      ],
+      "setFlags": ["has-stone-ma"], "giveItems": ["stone-ma"], "takeItems": ["mole-glasses"]
+    },
+    {
+      "id": "mole-first", "trigger": { "type": "talk", "who": "mole", "zone": "glow-cave" }, "notFlags": ["mole-met"],
+      "lines": [
+        { "speaker": "mole", "portraitMood": "neutral", "text": "Chào cây nấm! Cây nấm này cao nhỉ." },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Cháu là người mà bác!" },
+        { "speaker": "mole", "portraitMood": "neutral", "text": "Nấm biết nói! Lạ ghê. Lũ dơi lấy mất kính của bác, bác chẳng thấy gì cả." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Để cháu đi đòi lại kính cho bác!" }
+      ],
+      "setFlags": ["mole-met"]
+    },
+    {
+      "id": "mole-chat-waiting", "trigger": { "type": "talk", "who": "mole", "zone": "glow-cave" }, "notFlags": ["has-glasses"], "repeat": true,
+      "lines": [
+        { "speaker": "mole", "portraitMood": "neutral", "text": "Cây nấm quay lại rồi à? Kính của bác ở chỗ lũ Dơi Gió Hú ấy." }
+      ]
+    },
+    {
+      "id": "mole-chat-after", "trigger": { "type": "talk", "who": "mole", "zone": "glow-cave" }, "flags": ["has-stone-ma"], "repeat": true,
+      "lines": [
+        { "speaker": "mole", "portraitMood": "happy", "text": "Có kính rồi bác mới biết: bác đã chào nhầm cây nấm suốt ba ngày!" }
+      ]
+    },
+    {
+      "id": "glasses-found", "trigger": { "type": "battleWon", "monster": "bat-wind" }, "flags": ["mole-met"], "notFlags": ["has-glasses"],
+      "lines": [
+        { "text": "Cạch! Một cặp kính dày cộp rơi từ trần hang xuống." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Để tớ đeo thử! Ôi, cậu có tận bốn cái mũi!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Thôi nào, mang trả bác ấy đi!" }
+      ],
+      "setFlags": ["has-glasses"], "giveItems": ["mole-glasses"]
+    },
+
+    {
+      "id": "spider-meets", "trigger": { "type": "touch", "spot": "web-gate", "zone": "glow-cave" }, "notFlags": ["spider-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Mạng nhện đỏ rực giăng kín lối. Trên từng sợi tơ, những con chữ giãy giụa." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Nóng quá! Tớ mà đứng đây lâu là thành nước sôi mất!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Vậy thì mình đánh nhanh lên! Gọi đúng từ để phá Giáp Chữ!" }
+      ],
+      "battle": "spider-fire"
+    },
+    {
+      "id": "spider-freed", "trigger": { "type": "battleWon", "monster": "spider-fire" },
+      "lines": [
+        { "text": "Nhện tỉnh sương, ngượng ngùng cuộn tơ lại. Dưới mạng nhện có viên đá chữ び." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Bọt ơi, nhìn này. Dấu giày… mà là giày bằng sắt!" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Vậy là có ai đó đã đi lên núi trước mình…" }
+      ],
+      "setFlags": ["spider-beaten"], "giveItems": ["stone-bi"]
+    },
+
+    {
+      "id": "peak-enter", "trigger": { "type": "enterZone", "zone": "echo-peak" },
+      "lines": [
+        { "speaker": "hero", "portraitMood": "happy", "text": "Lên tới nơi rồi! Trên núi là phải hét một tiếng. A LÔÔÔ!" },
+        { "text": "Im lặng. Không có tiếng nào vọng lại." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Lạ nhỉ. Núi nào mà chẳng có tiếng vọng. Hay là núi cũng quên rồi?" },
+        { "text": "GRÀOOO! Có tiếng gầm từ vòng đá cổ. Nghe không giống giận dữ. Nghe giống… buồn." }
+      ],
+      "setFlags": ["peak-reached"]
+    },
+    {
+      "id": "dragon-meets", "trigger": { "type": "touch", "spot": "stone-ring", "zone": "echo-peak" }, "notFlags": ["dragon-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Cả vách núi cựa mình. Đó không phải là vách núi. Đó là một con rồng bằng đá!" },
+        { "speaker": "rock-dragon", "text": "AI ĐÓ? TA LÀ… TA LÀ AI? SAO KHÔNG AI GỌI TÊN TA?" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Rồng ơi, cháu tới để trả tên cho bác! Nhưng phải thổi hết sương đi đã!" }
+      ],
+      "setFlags": ["dragon-met"], "battle": "rock-dragon"
+    },
+    {
+      "id": "dragon-named", "trigger": { "type": "battleWon", "monster": "rock-dragon" },
+      "lines": [
+        { "speaker": "rock-dragon", "text": "Sương tan rồi… nhưng ta vẫn không nhớ tên mình." },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Cháu có chữ や, chữ ま, chữ び. Vẫn còn thiếu một chữ!" },
+        { "text": "Cạch. Cạch cạch. Mọi người cùng nhìn xuống bụng Bọt." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Tớ xin lỗi… Hồi quên hết mọi thứ, tớ chỉ có mỗi viên đá tròn này làm bạn." },
+        { "speaker": "bubble", "portraitMood": "neutral", "text": "Nhưng giờ tớ có Khang rồi. Trả lại cho Rồng này. Ợ!" },
+        { "text": "Phụt! Viên đá chữ こ lăn ra, hơi ướt. Bốn viên đá sáng rực lên." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "や… ま… び… こ… YAMABIKO! Tên của bác là YAMABIKO! Nghĩa là tiếng vọng của núi!" },
+        { "text": "YAMABIKO! Yamabiko! Yamabiko… Cả ngọn núi cùng gọi theo. Sương Quên tan như khói." },
+        { "speaker": "rock-dragon", "text": "Yamabiko… Phải rồi. Ta là Yamabiko, người giữ tiếng vọng của núi. Cảm ơn cháu!" },
+        { "text": "Bốn viên đá chữ bay khỏi tay Khang, về nằm giữa vòng đá cổ. Từ nay núi sẽ không quên tên nữa." },
+        { "speaker": "rock-dragon", "text": "Tên ta không tự vỡ. Một hiệp sĩ giáp sắt đã đập nát nó. Trên giáp có ngôi sao." },
+        { "speaker": "rock-dragon", "text": "Hắn không có tên, nên muốn lấy tên của tất cả. Hãy cẩn thận, Khang." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Cháu nhớ rồi. Bọt, mình về làng báo cho mọi người thôi!" },
+        { "text": "Rồng Yamabiko cúi đầu xuống. Đi bộ làm gì, khi có thể cưỡi rồng về nhà?" }
+      ],
+      "setFlags": ["dragon-beaten", "dragon-named"], "takeItems": ["stone-ya", "stone-ma", "stone-bi", "stone-ko"], "goToZone": "brook-forest"
+    }
+  ]
+}

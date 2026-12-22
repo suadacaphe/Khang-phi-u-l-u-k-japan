@@ -1,0 +1,195 @@
+{
+ "_note": "Map of the zone lighthouse-isle; see brook-forest.json for the format. ground: . wind-bent grass, # stone path, ~ stormy sea, x cliffs (nobody can stand there). The ferry lands at the south (to-harbor); the stone path climbs north to the lighthouse. Mực Mù Sương guards its stairs (gate lighthouse-stairs); at the door is the way up to the lamp room (gate lamp-room), where Cô Mây sits. Her cottage is east of the lighthouse.",
+ "look": {
+  "grounds": {
+   "#": "isle-path",
+   "~": "isle-water",
+   "x": "isle-cliff"
+  },
+  "background": "battle-isle",
+  "music": "peak",
+  "mood": {
+   "fog": {
+    "count": 10,
+    "alpha": 0.12,
+    "speed": 22
+   },
+   "glow": 0.4,
+   "shade": 0.45,
+   "dark": 0.04
+  }
+ },
+ "ground": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~.........~~~~~~~~~~~~",
+  "~~~~~~~~~....xxxxxxx....~~~~~~~~~",
+  "~~~~~~~...xxxxxxxxxxxxx...~~~~~~~",
+  "~~~~~...xxxxxxx...xxxxxxx...~~~~~",
+  "~~~~..xxxxx...........xxxxx..~~~~",
+  "~~~..xxxx...............xxxx..~~~",
+  "~~~.xxx...................xxx.~~~",
+  "~~..xx.......######........xx..~~",
+  "~~.xxx.......######........xxx.~~",
+  "~~.xx..........##...........xx.~~",
+  "~~.xx..........##...........xx.~~",
+  "~~.xx..........##...........xx.~~",
+  "~~.xx..........##...........xx.~~",
+  "~~.xxx.........###.........xxx.~~",
+  "~~..xx.........###.........xx..~~",
+  "~~~.xxx........###........xxx.~~~",
+  "~~~..xxxx......###......xxxx..~~~",
+  "~~~~..xxxxx....##.....xxxxx..~~~~",
+  "~~~~~...xxxx...##....xxxx...~~~~~",
+  "~~~~~~~...xx...##....xx...~~~~~~~",
+  "~~~~~~~~~......##.......~~~~~~~~~",
+  "~~~~~~~~~~~~.........~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "objects": {
+  "lighthouse": [
+   [
+    1024,
+    500
+   ]
+  ],
+  "keeper-cottage": [
+   [
+    1430,
+    600
+   ]
+  ],
+  "oil-barrels": [
+   [
+    780,
+    520
+   ]
+  ],
+  "wind-pine": [
+   [
+    560,
+    760
+   ],
+   [
+    1560,
+    980
+   ],
+   [
+    700,
+    1100
+   ],
+   [
+    1300,
+    380
+   ]
+  ],
+  "isle-bench": [
+   [
+    1250,
+    1040
+   ]
+  ],
+  "lantern": [
+   [
+    960,
+    1230
+   ]
+  ],
+  "spray-rocks": [
+   [
+    120,
+    1300
+   ],
+   [
+    1900,
+    300
+   ],
+   [
+    1960,
+    1200
+   ]
+  ],
+  "ferry": [
+   [
+    1060,
+    1490
+   ]
+  ]
+ },
+ "walls": [],
+ "bridges": [],
+ "gates": {
+  "lamp-room": [
+   970,
+   500,
+   108,
+   50
+  ],
+  "lighthouse-stairs": [
+   954,
+   580,
+   140,
+   70
+  ]
+ },
+ "monsters": {
+  "hat-gull": [
+   [
+    600,
+    900
+   ],
+   [
+    1500,
+    860
+   ]
+  ],
+  "frost-octopus": [
+   [
+    650,
+    640
+   ]
+  ],
+  "ember-shrimp": [
+   [
+    1400,
+    1100
+   ]
+  ],
+  "moss-turtle": [
+   [
+    800,
+    1200
+   ],
+   [
+    1150,
+    1200
+   ]
+  ]
+ },
+ "spots": {
+  "to-harbor": [
+   1056,
+   1330
+  ],
+  "hero-start": [
+   1056,
+   1260
+  ],
+  "isle-lantern": [
+   900,
+   1260
+  ],
+  "lighthouse-stairs": [
+   1024,
+   640
+  ],
+  "lamp-room": [
+   1024,
+   530
+  ],
+  "lighthouse-keeper": [
+   1160,
+   610
+  ]
+ }
+}

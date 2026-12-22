@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Khang phiêu lưu ký: Nhật Bản</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Khang Nhật">
+  <link rel="icon" href="assets/icons/skills/wind.png">
+  <link rel="apple-touch-icon" href="assets/icons/app-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="touch"></div>
+  <div id="stick" hidden><i></i></div>
+  <div id="stage">
+    <canvas id="spells" width="1024" height="768" hidden></canvas>
+    <div id="hud" class="panel card" hidden></div>
+    <div id="goal" class="panel" hidden></div>
+    <button id="bag-button" class="panel wood" hidden></button>
+    <button id="talk" class="panel wood" hidden></button>
+    <div id="zone-name" class="panel" hidden></div>
+    <div id="toast" class="panel" hidden></div>
+    <div id="battle" hidden></div>
+    <div id="dialogue" hidden></div>
+    <button id="settings-button" class="panel wood" hidden>⚙&#xFE0E;</button>
+    <div id="bag" class="screen" hidden></div>
+    <div id="workshop" class="screen" hidden></div>
+  </div>
+  <div id="flash" hidden></div>
+  <div id="debug" hidden></div>
+  <div id="welcome" class="panel" hidden><div></div><button class="panel wood"></button><button class="panel wood"></button></div>
+  <div id="notice" class="panel"></div>
+  <div id="settings" class="panel" hidden></div>
+  <div id="travel" class="panel" hidden></div>
+  <div id="rotate"><span class="panel"></span></div>
+  <script src="vendor/phaser.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

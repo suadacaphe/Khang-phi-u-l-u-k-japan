@@ -1,0 +1,517 @@
+{
+  "_note": "Story of Act 2, joined with act 1 into one world (js/acts.js). Only story here: numbers are in data/config.json (a monster may override its tier's numbers), words to learn in data/words.json (they belong to no act). Ids are English, everything the boy reads is Vietnamese.",
+  "id": "act-2",
+  "name": "Hồi 2",
+  "title": "Hiệp Sĩ Không Tên",
+
+  "_idea_note": "The fog reached Chimney Town: people forgot the names of their machines, so the machines stopped or went wild (the monsters here are tools and machines that lost their names). An iron knight with a star-hammer mark breaks other people's names: he is Than, Chú Đe's old apprentice, who lost his own name in the fog and thinks breaking names will give his back. Three shield pieces carry his name. A second friend, the fire salamander Đốm, joins. At the end Echo the dragon teaches the two-element moves (Tiếng Vọng).",
+
+  "_after_note": "Act 2 starts once act 1 is done: its goals count from that flag on. Khang walks here by the road at the west edge of the village (exit to-town of brook-forest).",
+  "after": "act-1-done",
+  "heroWeapon": "staff",
+
+  "_characters_note": "As in act 1: portraits = moods with a picture (<id>-<mood>.png); follows = flag after which he walks behind Khang and fights (element, attackLine, overworld picture); unknownName shown until nameFlag is set.",
+  "characters": {
+    "hero": { "name": "Khang", "portraits": ["neutral", "happy", "worried", "determined"] },
+    "bubble": { "name": "Bọt", "overworld": "slime-water", "portraits": ["neutral", "happy", "worried"], "follows": "bubble-joined", "element": "water", "attackLine": "Bọt phồng má… Ợ! Một quả bóng nước bay ra!" },
+    "ember": { "walk": "ember", "name": "Đốm", "unknownName": "Kỳ nhông ???", "nameFlag": "ember-joined", "overworld": "salamander-fire", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "ember-joined", "element": "fire", "attackLine": "Đốm hắt xì… Phụt! Một tàn lửa bay vèo ra!" },
+    "tinker": { "name": "Cô Bễ", "portraits": ["neutral", "happy", "worried"] },
+    "engraver": { "name": "Ông Khắc", "portraits": ["neutral", "happy"] },
+    "potion-maker": { "name": "Chị Lọ", "portraits": ["neutral", "happy"] },
+    "lamp-keeper": { "name": "Ông Bấc", "portraits": ["neutral", "worried", "happy"] },
+    "gear-lady": { "name": "Cô Ốc", "portraits": ["neutral", "worried", "happy"] },
+    "postboy": { "name": "Bé Tem", "portraits": ["neutral", "worried", "happy"] },
+    "baker": { "name": "Chú Bột", "portraits": ["neutral", "worried", "happy"] },
+    "miner": { "name": "Bác Cuốc", "portraits": ["neutral", "worried"] },
+    "knight": { "name": "Anh Than", "unknownName": "Hiệp Sĩ Không Tên", "nameFlag": "knight-named", "portraits": ["neutral", "worried", "happy"] }
+  },
+
+  "_monsters_note": "As in act 1. Act 2 monsters are a bit stronger than act 1's: their numbers are written here over the tier's.",
+  "monsters": {
+    "ember-lost": {
+      "name": "Kỳ Nhông Tắt Lửa", "sprite": "salamander-fire", "element": "fire", "tier": "normal",
+      "hp": 180, "attack": 11, "respawns": false,
+      "intro": "“Lạnh quá! Lửa của tớ… lửa của tớ tên là gì ấy nhỉ?”",
+      "win": "Làn sương xám bay khỏi đuôi kỳ nhông. Một đốm lửa nhỏ bừng lên."
+    },
+    "steam-puff": {
+      "name": "Mây Hơi Nước", "element": "water", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Một đám hơi nước phì phì lao ra từ ống cống!",
+      "win": "Mây Hơi Nước tỉnh sương, bay về chui lại vào ấm."
+    },
+    "gear-beetle": {
+      "name": "Bọ Bánh Răng", "element": "earth", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Bọ Bánh Răng kêu cành cạch, ôm khư khư một cái bánh răng!",
+      "win": "Bọ Bánh Răng tỉnh sương, lăn tròn đi chỗ khác."
+    },
+    "kettle-imp": {
+      "name": "Ấm Sôi Cáu Kỉnh", "element": "fire", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Một cái ấm đồng tự nhảy lên, sôi sùng sục vì tức!",
+      "win": "Ấm Sôi tỉnh sương, huýt một tiếng “tuýt” xin lỗi."
+    },
+    "frost-pipe": {
+      "name": "Ống Băng", "element": "ice", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Một khúc ống đồng đóng băng trườn ra, phả hơi lạnh buốt!",
+      "win": "Ống Băng tỉnh sương, tan băng chảy róc rách về chỗ cũ."
+    },
+    "fan-sprite": {
+      "name": "Chong Chóng Sắt", "element": "wind", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Vù vù! Một cái chong chóng sắt chạy lon ton, quay tít thổi tung bụi!",
+      "win": "Chong Chóng Sắt tỉnh sương, quay chầm chậm rồi đứng yên."
+    },
+    "walking-hammer": {
+      "name": "Búa Biết Đi", "element": "earth", "tier": "normal", "hp": 250, "attack": 13, "xp": 190, "battleSize": 160,
+      "intro": "Cốc! Cốc! Một cây búa tự đi tới, gõ vào mọi thứ trên đường!",
+      "win": "Búa Biết Đi tỉnh sương, nằm im trên giá như một cây búa ngoan."
+    },
+    "angry-cart": {
+      "name": "Xe Goòng Giận Dữ", "element": "fire", "tier": "normal", "hp": 250, "attack": 13, "xp": 190, "battleSize": 160,
+      "intro": "Xe goòng chở than đỏ rực lao ầm ầm trên đường ray!",
+      "win": "Xe Goòng tỉnh sương, thắng kít lại rồi đỗ ngay ngắn."
+    },
+    "furnace-golem": {
+      "name": "Người Lò Nung", "element": "fire", "tier": "miniBoss", "hp": 300, "attack": 16, "xp": 300, "battleSize": 256,
+      "intro": "Cái lò nung khổng lồ đứng dậy, ba lớp Giáp Chữ đỏ như than!",
+      "win": "Lửa trong lò dịu lại, ấm áp như bếp nhà ai."
+    },
+    "empty-armor": {
+      "name": "Giáp Rỗng", "element": "ice", "tier": "normal", "hp": 270, "attack": 14, "xp": 210, "battleSize": 160,
+      "intro": "Một bộ giáp không có ai bên trong tự đứng dậy, kêu loảng xoảng!",
+      "win": "Giáp Rỗng tỉnh sương, ngồi phịch xuống thành một đống sắt."
+    },
+    "owl-wind": {
+      "name": "Cú Tháp Gió", "element": "wind", "tier": "normal", "hp": 270, "attack": 14, "xp": 210,
+      "intro": "Con cú trên tháp xù lông, vỗ cánh thổi gió lạnh vù vù!",
+      "win": "Cú Tháp Gió tỉnh sương, bay về tổ trên tháp, rúc đầu vào cánh."
+    },
+    "cat-fire": {
+      "name": "Mèo Than Hồng", "element": "fire", "tier": "normal", "hp": 270, "attack": 14, "xp": 210,
+      "intro": "Con mèo ngủ trong lò sưởi lạnh bị đánh thức, đuôi phụt lửa phì phì!",
+      "win": "Mèo Than Hồng tỉnh sương, cuộn tròn bên lò sưởi, kêu rừ rừ."
+    },
+    "frost-gargoyle": {
+      "name": "Tượng Đá Băng", "element": "ice", "tier": "miniBoss", "hp": 320, "attack": 17, "xp": 320, "battleSize": 256,
+      "intro": "Bức tượng canh cổng mở mắt. Băng phủ ba lớp Giáp Chữ!",
+      "win": "Băng tan. Tượng đá lại ngồi yên, tay vẫn chỉ vào trong lâu đài."
+    },
+    "knight": {
+      "name": "Hiệp Sĩ Không Tên", "sprite": "knight-iron", "element": "ice", "tier": "boss", "hp": 340, "attack": 17, "xp": 550, "battleSize": 320,
+      "intro": "“ĐƯA TÊN CỦA NGƯƠI ĐÂY! CÓ TÊN, TA SẼ NHỚ RA TA LÀ AI!”",
+      "win": "Cây búa sắt rơi xuống sàn. Hiệp sĩ quỳ xuống, thở dốc."
+    }
+  },
+
+  "_items_note": "Story items only. The three shield pieces carry the knight's name, engraved by Chú Đe.",
+  "items": {
+    "big-gear": { "name": "Bánh răng lớn" },
+    "letter-bag": { "name": "Túi thư của Bé Tem" },
+    "old-letter": { "name": "Lá thư cũ của Chú Đe" },
+    "shield-piece-1": { "name": "Mảnh khiên thứ nhất" },
+    "shield-piece-2": { "name": "Mảnh khiên thứ hai" },
+    "shield-piece-3": { "name": "Mảnh khiên thứ ba" }
+  },
+
+  "_lanterns_note": "As in act 1: names of the memory lanterns, shown when Khang flies.",
+  "lanterns": {
+    "square-lantern": "Quảng trường Thị Trấn Ống Khói",
+    "yard-lantern": "Bãi đường ray, cạnh bánh xe nước",
+    "mine-lantern": "Cửa Mỏ Sắt Đỏ",
+    "deep-lantern": "Sâu trong mỏ, trước lò nung",
+    "castle-lantern": "Cổng Lâu Đài Gỉ Sét",
+    "hall-lantern": "Đại sảnh lâu đài"
+  },
+
+  "_zones_note": "As in act 1. Chimney Town is a town, not a village: many houses, streets, chimneys, rails and a canal. Its streets are safe; monsters walk only in the rail yard and by the canal. laterPeople = { character id: flag }: stands at its spot once the story has that flag.",
+  "zones": [
+    {
+      "id": "chimney-town", "ready": true, "name": "Thị Trấn Ống Khói",
+      "look": "A daytime fairy-tale factory town: stone houses with rounded teal metal roofs packed wall to wall, pastel striped awnings, flower boxes, a gear-shaped fountain, a canal, and a rail yard with mine carts. The Old Forge at the east end of the main street.",
+      "people": ["tinker", "engraver", "potion-maker", "lamp-keeper", "gear-lady", "postboy", "baker"], "laterPeople": { "knight": "knight-named" },
+      "monsters": ["steam-puff", "gear-beetle", "kettle-imp", "frost-pipe", "fan-sprite"],
+      "guards": [{ "monster": "ember-lost", "spot": "old-forge" }],
+      "restSpots": ["square-lantern", "yard-lantern"],
+      "exits": [
+        { "spot": "to-village", "to": "brook-forest", "needs": [] },
+        { "spot": "to-tower", "to": "tower", "needs": ["act-2-done"], "locked": "Cửa tháp đồng hồ khóa chặt. Hình như cả thị trấn phải nhớ lại hết đã." },
+        { "spot": "to-mine", "to": "red-mine", "needs": ["mine-open"], "locked": "Cổng mỏ khóa rồi. Xe goòng không chạy thì không vào được." },
+        { "spot": "to-harbor", "to": "wind-harbor", "needs": ["port-letter"], "locked": "Con đường này chạy ra tận biển, xa lắm. Khang chưa có việc gì ở đó." }
+      ]
+    },
+    {
+      "id": "red-mine", "ready": true, "name": "Mỏ Sắt Đỏ",
+      "look": "A deep iron mine of red rock: wooden beams, rails and carts, glowing ore veins, rivers of hot coal light, a huge furnace at the bottom.",
+      "people": ["miner"],
+      "monsters": ["walking-hammer", "angry-cart", "kettle-imp", "bat-wind"],
+      "guards": [{ "monster": "furnace-golem", "spot": "furnace-gate" }],
+      "restSpots": ["mine-lantern", "deep-lantern"],
+      "exits": [
+        { "spot": "to-town", "to": "chimney-town", "needs": [] },
+        { "spot": "to-castle", "to": "rust-castle", "needs": ["golem-beaten"], "locked": "Người Lò Nung đang chắn lối ra phía sau mỏ." }
+      ]
+    },
+    {
+      "id": "rust-castle", "ready": true, "name": "Lâu Đài Gỉ Sét",
+      "look": "An old castle on a cold windy cliff: rusty iron gates, frozen banners, snow in the courtyard, a cold throne hall with a star-hammer mark on the wall.",
+      "people": [],
+      "monsters": ["empty-armor", "owl-wind", "cat-fire", "frog-ice"],
+      "guards": [{ "monster": "frost-gargoyle", "spot": "castle-gate" }, { "monster": "knight", "spot": "throne" }],
+      "restSpots": ["castle-lantern", "hall-lantern"],
+      "exits": [{ "spot": "to-mine", "to": "red-mine", "needs": [] }]
+    }
+  ],
+
+  "_goals_note": "As in act 1: the last one whose flags are all set is shown.",
+  "goals": [
+    { "flags": [], "text": "Theo con đường ở rìa làng, lên Thị Trấn Ống Khói" },
+    { "flags": ["town-reached"], "text": "Tìm Lò Rèn Cũ ở đầu phố" },
+    { "flags": ["ember-joined"], "text": "Thắp lại Đèn Nhớ cho Ông Bấc" },
+    { "flags": ["lamp-lit"], "text": "Hỏi Cô Ốc vì sao bánh xe nước đứng im" },
+    { "flags": ["gear-asked"], "text": "Lấy lại bánh răng từ lũ Bọ Bánh Răng" },
+    { "flags": ["has-gear"], "text": "Mang bánh răng về cho Cô Ốc" },
+    { "flags": ["mine-open"], "text": "Đi theo đường ray vào Mỏ Sắt Đỏ" },
+    { "flags": ["mine-entered"], "text": "Xuống tận đáy mỏ, tới lò nung" },
+    { "flags": ["golem-beaten"], "text": "Đi tiếp tới Lâu Đài Gỉ Sét" },
+    { "flags": ["castle-entered"], "text": "Qua cổng lâu đài, nơi Tượng Đá Băng canh giữ" },
+    { "flags": ["gargoyle-beaten"], "text": "Vào đại sảnh gặp Hiệp Sĩ Không Tên" },
+    { "flags": ["knight-named"], "text": "Về Thị Trấn Ống Khói gặp Cô Bễ" },
+    { "flags": ["act-2-done"], "text": "Hết Hồi 2. Ai đã thả Sương Quên?" }
+  ],
+
+  "_scenes_note": "As in act 1. New openers: \"badge-shop\" = Ông Khắc trades word badges for rare gear; \"potion-shop\" = Chị Lọ sells potions; \"workshop\" = the forge (here Cô Bễ's).",
+  "scenes": [
+    {
+      "id": "town-arrive", "trigger": { "type": "enterZone", "zone": "chimney-town" },
+      "lines": [
+        { "text": "Đi một ngày đường, Khang và Bọt tới Thị Trấn Ống Khói. Hàng trăm ống khói… mà không ống nào có khói." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Sao im thế nhỉ? Thị trấn gì mà máy móc đứng im re." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Chỉ có một ống khói bốc khói: Lò Rèn Cũ ở đầu phố. Mình lên đó xem!" }
+      ],
+      "setFlags": ["town-reached"]
+    },
+
+    {
+      "id": "forge-ember", "trigger": { "type": "touch", "spot": "old-forge", "zone": "chimney-town" }, "notFlags": ["ember-joined"], "repeat": true,
+      "lines": [
+        { "text": "Lò Rèn Cũ trống trơn. Trên nền nhà có dấu giày sắt, và một dấu búa hình ngôi sao." },
+        { "text": "Trong lò, một con kỳ nhông nhỏ cuộn tròn, run cầm cập. Lửa trên đuôi nó gần tắt." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Nó bị sương phủ kín rồi. Bọt, mình thổi sương đi cho nó!" }
+      ],
+      "battle": "ember-lost"
+    },
+    {
+      "id": "ember-joins", "trigger": { "type": "battleWon", "monster": "ember-lost" },
+      "lines": [
+        { "speaker": "ember", "portraitMood": "worried", "text": "Ấm rồi… Ơ, tớ vừa cắn cậu à? Tớ xin lỗi!" },
+        { "speaker": "ember", "portraitMood": "neutral", "text": "Ông hiệp sĩ sắt đi ngang qua lò, lấy mất tên của tớ. Tớ là… đốm lửa của lò này." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Vậy tên cậu là Đốm nhé!" },
+        { "speaker": "ember", "portraitMood": "happy", "text": "ĐỐM! Hay quá! Đốm sẽ đi cùng cậu, sưởi ấm cho cả đội!" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Ấm vừa thôi nhé. Tớ là nước đấy. Đứng gần cậu là tớ bốc hơi mất!" }
+      ],
+      "setFlags": ["ember-joined"]
+    },
+
+    {
+      "id": "lamp-lit", "trigger": { "type": "talk", "who": "lamp-keeper", "zone": "chimney-town" }, "flags": ["ember-joined"], "notFlags": ["lamp-lit"],
+      "lines": [
+        { "speaker": "lamp-keeper", "portraitMood": "worried", "text": "Đèn Nhớ của quảng trường tắt rồi. Ông quên mất… cách gọi lửa." },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Gọi lửa á? Dễ ợt! Hắt… XÌ!" },
+        { "text": "Phụt! Đèn Nhớ bừng sáng. Sương xám lùi ra tận mép quảng trường." },
+        { "speaker": "lamp-keeper", "portraitMood": "happy", "text": "Sáng rồi! Mệt thì cứ về đây nghỉ, cháu nhé." },
+        { "speaker": "lamp-keeper", "portraitMood": "neutral", "text": "Hôm qua ông thấy hiệp sĩ sắt đi về phía mỏ. Nhưng xe goòng hỏng hết, cổng mỏ khóa rồi. Hỏi Cô Ốc xem." }
+      ],
+      "setFlags": ["lamp-lit"]
+    },
+    {
+      "id": "lamp-dark", "trigger": { "type": "talk", "who": "lamp-keeper", "zone": "chimney-town" }, "notFlags": ["ember-joined"], "repeat": true,
+      "lines": [
+        { "speaker": "lamp-keeper", "portraitMood": "worried", "text": "Đèn tắt, sương tràn vào. Giá mà có ai đó biết gọi lửa…" }
+      ]
+    },
+    {
+      "id": "lamp-chat", "trigger": { "type": "talk", "who": "lamp-keeper", "zone": "chimney-town" }, "repeat": true,
+      "lines": [
+        { "speaker": "lamp-keeper", "portraitMood": "happy", "text": "Đèn sáng thì sương sợ. Người nhớ tên nhau thì sương càng sợ!" }
+      ]
+    },
+
+    {
+      "id": "gear-ask", "trigger": { "type": "talk", "who": "gear-lady", "zone": "chimney-town" }, "notFlags": ["gear-asked"],
+      "lines": [
+        { "speaker": "gear-lady", "portraitMood": "worried", "text": "Bánh xe nước đứng im rồi. Thiếu cái… cái tròn tròn có răng ấy." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Cái bánh răng ạ?" },
+        { "speaker": "gear-lady", "portraitMood": "worried", "text": "Đúng! Lũ Bọ Bánh Răng ở bãi đường ray tha mất rồi. Không có nó, xe goòng không chạy được." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Để cháu đi lấy lại!" }
+      ],
+      "setFlags": ["gear-asked"]
+    },
+    {
+      "id": "gear-found", "trigger": { "type": "battleWon", "monster": "gear-beetle" }, "flags": ["gear-asked"], "notFlags": ["has-gear"],
+      "lines": [
+        { "text": "Keng! Một bánh răng to bằng cái mâm rơi ra khỏi lưng con bọ." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Nặng quá! Đốm ơi, cậu khiêng một nửa nhé." },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Tớ dài có một gang tay thôi mà!" }
+      ],
+      "setFlags": ["has-gear"], "giveItems": ["big-gear"]
+    },
+    {
+      "id": "gear-back", "trigger": { "type": "talk", "who": "gear-lady", "zone": "chimney-town" }, "flags": ["has-gear"], "notFlags": ["mine-open"],
+      "lines": [
+        { "speaker": "gear-lady", "portraitMood": "happy", "text": "Bánh răng đây rồi! Lắp vào… vặn chặt… xong!" },
+        { "text": "Bánh xe nước quay ken két, rồi quay đều. Đường ray rung lên. Xe goòng chạy về phía mỏ." },
+        { "speaker": "gear-lady", "portraitMood": "neutral", "text": "Ơ, kẹt trong bánh xe có miếng sắt này. Có hình ngôi sao. Của cháu à?" },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Một mảnh khiên… Dấu ngôi sao giống trên giáp của hiệp sĩ!" }
+      ],
+      "setFlags": ["mine-open"], "takeItems": ["big-gear"], "giveItems": ["shield-piece-1"]
+    },
+    {
+      "id": "gear-waiting", "trigger": { "type": "talk", "who": "gear-lady", "zone": "chimney-town" }, "flags": ["gear-asked"], "notFlags": ["has-gear"], "repeat": true,
+      "lines": [
+        { "speaker": "gear-lady", "portraitMood": "worried", "text": "Lũ Bọ Bánh Răng hay bò quanh bãi đường ray. Cháu cẩn thận nhé!" }
+      ]
+    },
+    {
+      "id": "gear-chat", "trigger": { "type": "talk", "who": "gear-lady", "zone": "chimney-town" }, "repeat": true,
+      "lines": [
+        { "speaker": "gear-lady", "portraitMood": "neutral", "text": "Ken két, ken két. Bánh xe quay là cô vui rồi!" }
+      ]
+    },
+
+    {
+      "id": "post-ask", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "notFlags": ["post-asked"],
+      "lines": [
+        { "speaker": "postboy", "portraitMood": "worried", "text": "Anh ơi! Mây Hơi Nước thổi bay túi thư của em rồi. Ai gửi cho ai, em quên sạch!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Anh tìm cho. Mây đó ở đâu?" },
+        { "speaker": "postboy", "portraitMood": "neutral", "text": "Ở bên kênh nước, chỗ mấy cái ống phì phì ấy ạ." }
+      ],
+      "setFlags": ["post-asked"]
+    },
+    {
+      "id": "post-found", "trigger": { "type": "battleWon", "monster": "steam-puff" }, "flags": ["post-asked"], "notFlags": ["has-letters"],
+      "lines": [
+        { "text": "Mây Hơi Nước tan đi, để lại một cái túi da hơi ẩm." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Hơi ẩm là do tớ đấy. Thư nào cũng được tắm miễn phí!" }
+      ],
+      "setFlags": ["has-letters"], "giveItems": ["letter-bag"]
+    },
+    {
+      "id": "post-back", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["has-letters"], "notFlags": ["has-old-letter"],
+      "lines": [
+        { "speaker": "postboy", "portraitMood": "happy", "text": "Túi thư! Cảm ơn anh! Ơ, có một lá thư rất cũ, không gửi được. Anh cầm đi." },
+        { "text": "Lá thư viết: “Gửi … học trò giỏi nhất của ta. Về nhà đi con.” Ký tên: Đe." },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Chữ tên người nhận bị nhòe mất rồi. Chú Đe có một người học trò…" }
+      ],
+      "setFlags": ["has-old-letter"], "takeItems": ["letter-bag"], "giveItems": ["old-letter"]
+    },
+    {
+      "id": "post-waiting", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["post-asked"], "notFlags": ["has-letters"], "repeat": true,
+      "lines": [
+        { "speaker": "postboy", "portraitMood": "worried", "text": "Mây Hơi Nước bay quanh kênh nước ấy anh. Nó thích chỗ ẩm." }
+      ]
+    },
+    {
+      "id": "post-chat", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "notFlags": ["act-2-done"], "repeat": true,
+      "lines": [
+        { "speaker": "postboy", "portraitMood": "happy", "text": "Em ghi tên mọi người vào sổ rồi. Sương có tới cũng không sợ!" }
+      ]
+    },
+
+    {
+      "id": "baker-oven", "trigger": { "type": "talk", "who": "baker", "zone": "chimney-town" }, "flags": ["ember-joined"], "notFlags": ["oven-lit"],
+      "lines": [
+        { "speaker": "baker", "portraitMood": "worried", "text": "Lò bánh lạnh tanh. Chú quên mất phải làm gì để nó… nóng lên." },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Lại là việc của tớ! Hắt… XÌ!" },
+        { "speaker": "baker", "portraitMood": "happy", "text": "Thơm quá! Mời cả đội ăn bánh mì nóng nhé!" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Bánh nhúng vào tớ là thành bánh mì nước. Món mới đấy!" }
+      ],
+      "setFlags": ["oven-lit"]
+    },
+    {
+      "id": "baker-cold", "trigger": { "type": "talk", "who": "baker", "zone": "chimney-town" }, "notFlags": ["ember-joined"], "repeat": true,
+      "lines": [
+        { "speaker": "baker", "portraitMood": "worried", "text": "Lò bánh nguội rồi. Cả thị trấn hôm nay phải ăn bánh mì… sống." }
+      ]
+    },
+    {
+      "id": "baker-chat", "trigger": { "type": "talk", "who": "baker", "zone": "chimney-town" }, "repeat": true,
+      "lines": [
+        { "speaker": "baker", "portraitMood": "happy", "text": "Bánh này tên là “bánh Đốm”. Nóng giòn, hơi cay, y như bạn ấy!" }
+      ]
+    },
+
+    {
+      "id": "tinker-opens", "trigger": { "type": "talk", "who": "tinker", "zone": "chimney-town" }, "notFlags": ["tinker-met"],
+      "lines": [
+        { "speaker": "tinker", "portraitMood": "worried", "text": "Cái… cái thổi phù phù cho lửa to ấy, nó tên là gì nhỉ?" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Cái bễ ạ? Mà… cô tên là Bễ mà!" },
+        { "speaker": "tinker", "portraitMood": "happy", "text": "Ha! Quên tên đồ nghề còn được, quên cả tên mình thì hỏng! Cảm ơn cháu." },
+        { "speaker": "tinker", "portraitMood": "neutral", "text": "Cô là em gái Chú Đe. Lò của cô cũng ghép đồ, mua bán y như lò anh ấy." }
+      ],
+      "setFlags": ["tinker-met"], "opens": "workshop"
+    },
+    {
+      "id": "tinker-ending", "trigger": { "type": "talk", "who": "tinker", "zone": "chimney-town" }, "flags": ["knight-named"], "notFlags": ["act-2-done"],
+      "lines": [
+        { "speaker": "tinker", "portraitMood": "happy", "text": "Than! Đúng là Than rồi! Cô nhận ra cậu bé thổi bễ ngày xưa!" },
+        { "speaker": "knight", "portraitMood": "worried", "text": "Cô Bễ… Cháu xin lỗi. Cháu đã làm vỡ tên của bao nhiêu người." },
+        { "speaker": "tinker", "portraitMood": "neutral", "text": "Thì mình đi trả lại từng cái một. Chú Đe đang chờ cháu ở làng đấy." },
+        { "text": "Khắp thị trấn, các ống khói lần lượt bốc khói. Máy móc chạy lại, kêu xình xịch vui tai." },
+        { "speaker": "ember", "portraitMood": "neutral", "text": "Nhưng… Sương Quên từ đâu ra vậy? Nó đâu tự nhiên mà có?" },
+        { "speaker": "knight", "portraitMood": "worried", "text": "Lúc mất tên, anh nghe thấy một giọng nói trong sương. Nó bảo: “Quên đi, quên hết đi…”" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Vậy thì mình sẽ tìm ra chủ nhân giọng nói đó!" },
+        { "text": "HẾT HỒI 2. Ai đã thả Sương Quên?" }
+      ],
+      "setFlags": ["act-2-done"]
+    },
+    {
+      "id": "knight-waiting", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["knight-named"], "notFlags": ["act-2-done"], "repeat": true,
+      "lines": [
+        { "speaker": "knight", "portraitMood": "worried", "text": "Anh chưa dám nói chuyện với Cô Bễ… Em nói với cô trước giúp anh nhé?" }
+      ]
+    },
+    {
+      "id": "knight-chat", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["act-2-done"], "repeat": true,
+      "lines": [
+        { "speaker": "knight", "portraitMood": "happy", "text": "Anh đang tập thổi bễ lại cho Cô Bễ. Lửa lò rèn ấm hơn mọi bộ giáp!" },
+        { "speaker": "knight", "portraitMood": "neutral", "text": "Nếu gặp lại giọng nói trong sương, em gọi anh nhé. Lần này anh sẽ không quên." },
+        { "speaker": "knight", "portraitMood": "happy", "text": "À, cái tháp đồng hồ cạnh đây là Tháp Thử Thách. Mỗi ngày tháp thức dậy thêm 10 tầng mới. Leo mệt thì cứ đi cửa xuống mà về!" }
+      ]
+    },
+    {
+      "id": "tinker-work", "trigger": { "type": "talk", "who": "tinker", "zone": "chimney-town" }, "repeat": true,
+      "lines": [
+        { "speaker": "tinker", "portraitMood": "neutral", "text": "Phù phù! Lò đỏ rồi, vào đây cháu!" }
+      ],
+      "opens": "workshop"
+    },
+
+    {
+      "id": "engraver-first", "trigger": { "type": "talk", "who": "engraver", "zone": "chimney-town" }, "notFlags": ["engraver-met"],
+      "lines": [
+        { "speaker": "engraver", "portraitMood": "neutral", "text": "Cháu có Sách Phép à? Cho ông xem nào. Chà, từ nào cũng khắc sâu thế này!" },
+        { "speaker": "engraver", "portraitMood": "happy", "text": "Ông là thợ khắc. Từ nào cháu thuộc hẳn thì sáng lên thành Huy Hiệu Chữ." },
+        { "speaker": "engraver", "portraitMood": "happy", "text": "Mang huy hiệu đến đây, ông đổi cho đồ hiếm mà lò rèn nào cũng không có." }
+      ],
+      "setFlags": ["engraver-met"], "opens": "badge-shop"
+    },
+    {
+      "id": "engraver-work", "trigger": { "type": "talk", "who": "engraver", "zone": "chimney-town" }, "repeat": true,
+      "lines": [
+        { "speaker": "engraver", "portraitMood": "neutral", "text": "Huy hiệu mới à? Để ông xem cháu đổi được gì." }
+      ],
+      "opens": "badge-shop"
+    },
+
+    {
+      "id": "potion-first", "trigger": { "type": "talk", "who": "potion-maker", "zone": "chimney-town" }, "notFlags": ["potion-met"],
+      "lines": [
+        { "speaker": "potion-maker", "portraitMood": "neutral", "text": "Bình đỏ là máu, bình xanh là mana. Hôm qua chị quên, dán nhãn ngược hết." },
+        { "speaker": "potion-maker", "portraitMood": "happy", "text": "Giờ dán lại đúng rồi. Chắc chắn đấy. Khoảng… chín phần mười." }
+      ],
+      "setFlags": ["potion-met"], "opens": "potion-shop"
+    },
+    {
+      "id": "potion-work", "trigger": { "type": "talk", "who": "potion-maker", "zone": "chimney-town" }, "repeat": true,
+      "lines": [
+        { "speaker": "potion-maker", "portraitMood": "happy", "text": "Mua gì nào? Bình nào cũng đã kiểm tra hai lần!" }
+      ],
+      "opens": "potion-shop"
+    },
+
+    {
+      "id": "mine-enter", "trigger": { "type": "enterZone", "zone": "red-mine" },
+      "lines": [
+        { "text": "Xe goòng thả cả đội xuống cửa Mỏ Sắt Đỏ. Trong mỏ nóng hầm hập, vách đá lấp lánh quặng đỏ." },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Ấm áp quá! Tớ thích chỗ này!" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Tớ thì không. Tớ đang nhỏ đi đấy. Nhìn kìa!" }
+      ],
+      "setFlags": ["mine-entered"]
+    },
+    {
+      "id": "miner-first", "trigger": { "type": "talk", "who": "miner", "zone": "red-mine" }, "notFlags": ["miner-met"],
+      "lines": [
+        { "speaker": "miner", "portraitMood": "worried", "text": "Đừng xuống sâu! Búa với xe goòng tự chạy lung tung. Tụi nó quên mất mình là đồ nghề." },
+        { "speaker": "miner", "portraitMood": "worried", "text": "Hiệp sĩ sắt đã đi xuống đáy mỏ. Lò nung ở đó đứng dậy, chắn luôn lối ra phía sau." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Lối ra phía sau dẫn đi đâu ạ?" },
+        { "speaker": "miner", "portraitMood": "neutral", "text": "Lên Lâu Đài Gỉ Sét. Lạnh lắm, cháu mặc thêm áo vào." }
+      ],
+      "setFlags": ["miner-met"]
+    },
+    {
+      "id": "miner-chat", "trigger": { "type": "talk", "who": "miner", "zone": "red-mine" }, "repeat": true,
+      "lines": [
+        { "speaker": "miner", "portraitMood": "neutral", "text": "Đào mỏ bốn mươi năm, lần đầu bác thấy cái búa tự đi. Sương này lạ thật." }
+      ]
+    },
+    {
+      "id": "golem-meets", "trigger": { "type": "touch", "spot": "furnace-gate", "zone": "red-mine" }, "notFlags": ["golem-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Cái lò nung khổng lồ cựa mình, đứng dậy trên hai chân sắt. Quanh nó, chữ đỏ xếp thành ba lớp giáp." },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Nó nóng hơn cả tớ! Cái này thì tớ không sưởi nổi đâu." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Bọt, đến lượt cậu! Nước dập lửa. Lên nào!" }
+      ],
+      "battle": "furnace-golem"
+    },
+    {
+      "id": "golem-freed", "trigger": { "type": "battleWon", "monster": "furnace-golem" },
+      "lines": [
+        { "text": "Lò nung ngồi xuống, lửa dịu lại. Trong lò có một miếng sắt cong, khắc nửa ngôi sao." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Mảnh khiên thứ hai! Nó khớp với mảnh thứ nhất. Còn thiếu một mảnh nữa." },
+        { "speaker": "bubble", "portraitMood": "neutral", "text": "Phía sau lò có cầu thang. Gió lạnh thổi xuống. Tớ thích gió lạnh!" }
+      ],
+      "setFlags": ["golem-beaten"], "giveItems": ["shield-piece-2"]
+    },
+
+    {
+      "id": "castle-enter", "trigger": { "type": "enterZone", "zone": "rust-castle" },
+      "lines": [
+        { "text": "Trên vách núi lạnh buốt là Lâu Đài Gỉ Sét. Cờ đóng băng, cổng sắt kêu cót két trong gió." },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Lạnh! Lạnh quá! Khang ơi, cho tớ chui vào túi áo." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Đến lượt tớ khỏe! Ơ… tớ đông cứng một nửa rồi. Đi nhanh thôi!" }
+      ],
+      "setFlags": ["castle-entered"]
+    },
+    {
+      "id": "gargoyle-meets", "trigger": { "type": "touch", "spot": "castle-gate", "zone": "rust-castle" }, "notFlags": ["gargoyle-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Bức tượng đá canh cổng mở mắt. Băng bò kín người nó thành ba lớp Giáp Chữ." },
+        { "speaker": "ember", "portraitMood": "determined", "text": "Băng hả? Lần này tớ không trốn nữa. Lửa thắng băng!" }
+      ],
+      "battle": "frost-gargoyle"
+    },
+    {
+      "id": "gargoyle-freed", "trigger": { "type": "battleWon", "monster": "frost-gargoyle" },
+      "lines": [
+        { "text": "Băng tan. Dưới chân tượng là mảnh khiên cuối cùng. Ba mảnh ghép lại thành một chiếc khiên tròn." },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Giữa khiên có một chữ khắc, nhưng bị đóng băng mờ mất rồi." },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Để tớ hà hơi cho nó tan. Nhưng mà… đợi lúc gặp chủ nhân của nó đã." }
+      ],
+      "setFlags": ["gargoyle-beaten"], "giveItems": ["shield-piece-3"]
+    },
+    {
+      "id": "knight-meets", "trigger": { "type": "touch", "spot": "throne", "zone": "rust-castle" }, "flags": ["gargoyle-beaten"], "notFlags": ["knight-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Trong đại sảnh lạnh giá, một hiệp sĩ giáp sắt ngồi trên ngai. Trên ngực giáp là dấu búa hình ngôi sao." },
+        { "speaker": "knight", "portraitMood": "worried", "text": "Lại thêm một cái tên đến nộp mạng. Đưa tên của ngươi đây!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Tên của người khác không làm anh nhớ ra mình đâu! Để em thổi sương đi cho anh!" }
+      ],
+      "setFlags": ["knight-met"], "battle": "knight"
+    },
+    {
+      "id": "knight-named", "trigger": { "type": "battleWon", "monster": "knight" },
+      "lines": [
+        { "speaker": "knight", "portraitMood": "worried", "text": "Sương tan rồi… nhưng ta vẫn không nhớ ta là ai. Ta đã đập vỡ bao nhiêu cái tên rồi…" },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Anh nhìn này. Ba mảnh khiên có dấu ngôi sao, giống hệt trên giáp của anh." },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Đến lượt tớ! Hà… Hà… HÀAA!" },
+        { "text": "Lớp băng trên khiên tan ra. Một chữ hiện lên, nét khắc của Chú Đe: THAN." },
+        { "speaker": "knight", "portraitMood": "happy", "text": "Than… Ta là Than! Học trò của Chú Đe, người thổi bễ, người giữ lửa cho lò rèn!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Còn lá thư này nữa. Chú Đe viết: “Về nhà đi con.”" },
+        { "speaker": "knight", "portraitMood": "worried", "text": "Anh đi tìm nguồn của Sương Quên, rồi lạc trong sương, mất tên. Anh tưởng lấy tên người khác thì sẽ nhớ ra…" },
+        { "text": "GRÀOOO! Ngoài cửa sổ, Rồng Yamabiko bay tới. Tiếng gầm vang khắp lâu đài: Than! Than! Than…" },
+        { "speaker": "rock-dragon", "text": "Khang, cháu đã trả tên cho hai người. Giờ ta dạy cháu Tiếng Vọng: gọi hai hệ cùng một lúc." },
+        { "speaker": "rock-dragon", "text": "Mở Túi đồ, trang Tiếng Vọng. Chiêu đầu tiên ta tặng cháu. Trả lời đúng ba câu trong trận là gọi được!" },
+        { "speaker": "rock-dragon", "text": "Lên lưng ta. Thị Trấn Ống Khói đang đợi tin vui!" }
+      ],
+      "setFlags": ["knight-beaten", "knight-named", "echo-taught"], "takeItems": ["shield-piece-1", "shield-piece-2", "shield-piece-3", "old-letter"], "goToZone": "chimney-town"
+    }
+  ]
+}

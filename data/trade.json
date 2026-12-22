@@ -1,0 +1,31 @@
+{
+  "_note": "Gold, the forge and the shop of Chú Đe. Lists with one number per grade follow the grades in data/gear.json (Thường, Tốt, Hiếm, Sử Thi, Huyền Thoại).",
+
+  "_gold_note": "Found after a win, from - to, by kind of monster (monsterTiers in data/config.json).",
+  "gold": { "normal": [8, 15], "miniBoss": [80, 80], "boss": [150, 150] },
+
+  "_prices_note": "sell = what he gets, buy = what he pays; null = never in the shop.",
+  "sell": [10, 30, 90, 270, 800],
+  "buy": [40, 120, 360, null, null],
+
+  "_forge_note": "Two things of the same slot and grade become one of the next grade; the first keeps its shape and element. chance and fee = by the grade they have now. perFailure = extra chance for that thing after each failure (only the second thing and the fee are lost). word = extra chance for a right answer.",
+  "forge": { "chance": [0.9, 0.75, 0.6, 0.45], "fee": [10, 30, 90, 250], "perFailure": 0.15, "word": 0.1 },
+
+  "_stock_note": "The shop has one thing for each slot, all new after this many wins. grades = how often each grade.",
+  "stock": { "wins": 5, "grades": [0.6, 0.32, 0.08] },
+
+  "_potions_note": "heal = share of full HP, mana = points. most = how many of each he can carry. In battle a potion takes his turn. picture = in assets/icons/.",
+  "potions": {
+    "potion-health": { "name": "Bình máu", "price": 15, "heal": 0.5, "picture": "items/potion-health" },
+    "potion-mana": { "name": "Bình mana", "price": 15, "mana": 8, "picture": "items/potion-mana" }
+  },
+  "most": 9,
+
+  "_stone_note": "Changes the element of one thing to the one he wants.",
+  "stone": { "name": "Đá đổi hệ", "price": 120, "picture": "items/element-stone" },
+
+  "_engrave_note": "Ông Khắc (Hồi 2) khắc đồ theo ý Khang, trả bằng Huy Hiệu Chữ. grades = bậc bán (theo data/gear.json), badges = giá từng bậc.",
+  "engrave": { "grades": [2, 3], "badges": [4, 10] },
+
+  "coin": "items/coin"
+}
