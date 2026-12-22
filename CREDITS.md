@@ -59,6 +59,6 @@
 | assets/tilesets/ (isle-path, isle-cliff, isle-water, isle-lighthouse, isle-cottage, isle-objects), assets/backgrounds/ (battle-isle, battle-sea), assets/monsters/ (fog-squid, fog-whale), assets/icons/items/ (harbor-letter, ferry-key, fog-shell) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
 | assets/characters/friends/ (bubble, ember, gull) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt bằng tools/art.mjs | 2026-12-21 |
 | assets/scenes/ (act-3-end-1, act-3-end-2, act-3-end-3) | Codex (OpenAI), công cụ vẽ hình có sẵn; thu nhỏ về 1024x768 bằng ffmpeg | 2026-12-21 |
-| assets/audio/words/ (307 tiếng) | Open JTalk (pyopenjtalk-plus), giọng "Mei" (normal) © 2009–2018 Nagoya Institute of Technology, giấy phép CC BY 3.0; chỉnh bằng tools/voice.py | 2026-12-22 |
+| assets/audio/words/ (307 tiếng) | Open JTalk (pyopenjtalk-plus), giọng "Mei" (normal) © 2009–2013 Nagoya Institute of Technology, giấy phép CC BY 3.0; chỉnh bằng tools/voice.py | 2026-12-22 |
 | assets/fonts/klee-one-kana.woff2 | Klee One SemiBold, © The Klee Project Authors, giấy phép SIL OFL 1.1 (klee-one-LICENSE.txt); chỉ giữ Hiragana và Katakana | 2026-12-22 |
 | assets/icons/items/ (stone-ya, stone-ma, stone-bi, stone-ko) | HÌNH TẠM: hình đá chữ E, C, H, O của Codex, thay chữ bằng script; chờ Codex vẽ lại | 2026-12-22 |
