@@ -7,3 +7,4 @@ Quyết định trước 2026-12-22 (luật chơi, hình, truyện): xem `DECISI
 - 2026-12-22: Trả lời sai cũng nghe tiếng đọc đúng.
 - 2026-12-22: Rồng Echo đổi thành Rồng Yamabiko (やまびこ = tiếng vọng của núi), 4 viên đá là や ま び こ.
 - 2026-12-22: Chữ Nhật dùng phông Klee One, dáng giống chữ viết tay trong sách giáo khoa.
+- 2026-12-22: Chơi được trên điện thoại nằm ngang: game rộng theo màn hình (cao luôn 768), chữ và nút to hơn trên màn hình nhỏ, nút toàn màn hình, cài được thành ứng dụng (`manifest.webmanifest`). Không lưu sẵn để chơi khi mất mạng, để luôn nhận bản mới.

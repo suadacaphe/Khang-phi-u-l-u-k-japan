@@ -1,7 +1,8 @@
-// How the moves look: drawn on a canvas of their own, exactly over the game picture (1024 x 768), in blocks of 4 pixels.
+// How the moves look: drawn on a canvas of their own, over the 1024 x 768 where the battle is (and SIDE more left and right for a wide screen), in blocks of 4 pixels.
 // Only pictures here: what a move does is in data/config.json ("moves") and battle.js.
 
 const BLOCK = 4;
+const SIDE = 340;
 const OUTLINE = "#262426";
 const MOST_SPARKS = 260;
 // From dark to light, all from assets/palette.json.
@@ -366,7 +367,7 @@ export function createSpellShow({ canvas, hero, foe, ground }) {
     // Bão Tuyết: wind drives a white-out of snow across the whole field onto the monster.
     blizzard: { time: 2.4, hit: 1.3, draw() {
       const fade = limit((t - 0.2) * 2) * limit((2.4 - t) * 2.5);
-      pen.globalAlpha = 0.35 * fade; pen.fillStyle = "#e2f6e4"; pen.fillRect(0, 0, 1024, 768); pen.globalAlpha = 1;
+      pen.globalAlpha = 0.35 * fade; pen.fillStyle = "#e2f6e4"; pen.fillRect(-SIDE, 0, canvas.width, 768); pen.globalAlpha = 1;
       for (let i = 0; i < 12; i++) if (sparks.length < MOST_SPARKS) sparks.push({ x: between(-80, 500), y: between(120, ground + 20), vx: between(800, 1100), vy: between(40, 160), gravity: 0, life: 1, color: any(["#fbf7e0", "#e2f6e4", COLORS.ice[2]]), size: any([8, 8, 12]) });
       if (fade > 0.3) for (let i = 0; i < 24; i++) block(((i * 173 + t * 1400) % 1200) - 100, 140 + ((i * 97) % 420), "#fbf7e0", 32, 4);
       if (during(0.4, 1.8)) for (let k = 0; k < 2; k++) blade(path(part(0.4 + k * 0.3, 1.3 + k * 0.3, 1)), middle - 60 + k * 70, 40, 0.9);
@@ -419,8 +420,8 @@ export function createSpellShow({ canvas, hero, foe, ground }) {
       const next = () => {
         const now = performance.now(), seconds = Math.min(0.05, (now - last) / 1000);
         last = now; t += seconds;
-        pen.setTransform(1, 0, 0, 1, 0, 0);
-        pen.clearRect(0, 0, canvas.width, canvas.height);
+        pen.setTransform(1, 0, 0, 1, SIDE, 0);
+        pen.clearRect(-SIDE, 0, canvas.width, canvas.height);
         if (shaking) pen.translate(between(-shaking, shaking), between(-shaking, shaking));
         shaking = 0;
         if (t < time) draw(); else done();

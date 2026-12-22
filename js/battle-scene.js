@@ -30,7 +30,12 @@ export class BattleScene extends Phaser.Scene {
 
   create() {
     const { monster, adventure, config, panel, heroName } = this.setup;
-    this.add.image(512, 384, `background-${this.setup.background}`);
+    // The battle keeps its places (1024 wide) in the middle; on a wider screen the place goes on, mirrored, on both sides.
+    for (const side of [-1, 0, 1]) this.add.image(512 + side * 1024, 384, `background-${this.setup.background}`).setFlipX(side !== 0);
+    const center = () => { this.cameras.main.scrollX = -Math.round((this.scale.width - 1024) / 2); };
+    center();
+    this.scale.on("resize", center);
+    this.events.once("shutdown", () => this.scale.off("resize", center));
     if (!this.textures.exists("spark")) {
       const pen = this.make.graphics({ add: false });
       pen.fillStyle(0xffffff).fillRect(0, 0, 6, 6).generateTexture("spark", 6, 6).destroy();
@@ -331,7 +336,7 @@ export class BattleScene extends Phaser.Scene {
     this.burst(MONSTER_X, this.foeMiddle, [0x8fa3a8, 0xc9d6d8, 0xe2f6e4], 70, -260, 150);
     if (monster.win) { panel.say(monster.win); await panel.pause(0.8, 3); }
     this.foe.setFlipX(false);
-    this.tween({ targets: this.foe, x: 1024 + monster.battleSize, duration: 900, ease: "Quad.easeIn" });
+    this.tween({ targets: this.foe, x: 512 + this.scale.width / 2 + monster.battleSize, duration: 900, ease: "Quad.easeIn" });
     const levels = adventure.win(monster.xp);
     const found = adventure.gear.drop(monster);
     const lines = [{ text: strings.xp(monster.xp, adventure.trade.win(monster)) }];

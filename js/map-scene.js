@@ -69,7 +69,15 @@ export class MapScene extends Phaser.Scene {
     this.followStory();
 
     const camera = this.cameras.main;
-    camera.setBounds(0, 0, this.world.width, this.world.height).setRoundPixels(true);
+    camera.setRoundPixels(true);
+    const fit = () => { // a place narrower than the screen (a tower room) stands in the middle
+      const { width, height } = this.scale, wide = Math.max(width, this.world.width), tall = Math.max(height, this.world.height);
+      camera.setBounds((this.world.width - wide) / 2, (this.world.height - tall) / 2, wide, tall);
+      this.shade.setDisplaySize(width, height).setPosition(width / 2, height / 2);
+    };
+    fit();
+    this.scale.on("resize", fit);
+    this.events.once("shutdown", () => this.scale.off("resize", fit));
     camera.startFollow(this.hero, true, this.walking.cameraFollow, this.walking.cameraFollow);
     if (this.setup.debug) this.drawBlocks();
     onReady(this);
@@ -154,7 +162,7 @@ export class MapScene extends Phaser.Scene {
 
   /** Soft light and fog: cheap pictures made here, so they can be see-through (the art files cannot). */
   drawMood({ fog, glow, shade, dark }) {
-    const { width, height } = this.scale;
+    const width = 1024, height = 768; // of the darkness below, stretched over the screen by fit() in create()
     for (const { color } of this.glows) this.softSpot(`light-${color}`, 128, color);
     this.softSpot("soft-fog", 256, "226,246,228");
     this.lights = this.glows.map(({ x, y, size, color }) => this.add.image(x, y, `light-${color}`)
@@ -164,7 +172,7 @@ export class MapScene extends Phaser.Scene {
     // Fog hangs over the screen and slides past slowly, a little faster than the ground.
     this.fogSpeed = fog.speed;
     this.fog = Array.from({ length: fog.count }, (_, i) => ({
-      x: (i * 397) % 1600, y: (i * 263) % 1100, pace: 0.6 + (i % 4) * 0.25,
+      x: (i * 397) % 2600, y: (i * 263) % 1100, pace: 0.6 + (i % 4) * 0.25,
       image: this.add.image(0, 0, "soft-fog").setScale(2.2 + (i % 3) * 0.5, 1 + (i % 2) * 0.3).setAlpha(fog.alpha).setScrollFactor(0).setDepth(DEPTH.fog),
     }));
 
@@ -176,7 +184,7 @@ export class MapScene extends Phaser.Scene {
     ink.fillStyle = ring; ink.fillRect(0, 0, width / 4, height / 4);
     vignette.refresh();
     vignette.setFilter(Phaser.Textures.FilterMode.LINEAR);
-    this.add.image(width / 2, height / 2, "vignette").setDisplaySize(width, height).setScrollFactor(0).setDepth(DEPTH.shade);
+    this.shade = this.add.image(0, 0, "vignette").setScrollFactor(0).setDepth(DEPTH.shade);
   }
 
   softSpot(key, size, rgb) {

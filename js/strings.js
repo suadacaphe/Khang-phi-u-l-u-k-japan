@@ -19,6 +19,7 @@ export const strings = {
   zoneNotReady: (name) => `Sương còn che kín ${name}. Khang đã làm rất tốt, hẹn lần sau mình vào nhé!`,
 
   settings: "Cài đặt",
+  fullScreen: "Toàn màn hình",
   soundIsOn: "Âm thanh: đang bật",
   soundIsOff: "Âm thanh: đang tắt",
   saveToFile: "Lưu ra file",

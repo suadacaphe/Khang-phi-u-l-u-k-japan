@@ -61,7 +61,7 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 - Web tĩnh: HTML + JavaScript thuần (ES modules) + Phaser 3. Không backend, không tài khoản. Không bước build; nếu bắt buộc thì chỉ một lệnh.
 - Chạy một lệnh: `python3 serve.py` (in địa chỉ để mở trên iPad cùng Wi-Fi). Phải chạy được khi chỉ là các file tĩnh.
 - iPad nằm ngang là chính; có cần điều khiển ảo. Bàn phím để thử trên máy: mũi tên/WASD, phím A/B/X/Y.
-- Pixel hiển thị sắc nét (nearest-neighbour). Canvas 1024×768, camera zoom ×1 (cỡ B), WebGL, `pixelArt` + `roundPixels` (xem `ART-CONTRACT.md` mục A). Hiệu ứng HD-2D làm rẻ trước, nặng sau, đo fps trên iPad.
+- Pixel hiển thị sắc nét (nearest-neighbour). Canvas cao 768, rộng theo màn hình 1024–1704 (`js/screen.js`; iPad khoảng 1024, điện thoại ngang rộng hơn), camera zoom ×1 (cỡ B), WebGL, `pixelArt` + `roundPixels` (xem `ART-CONTRACT.md` mục A). Hiệu ứng HD-2D làm rẻ trước, nặng sau, đo fps trên iPad.
 
 ## Phần học (khác bản tiếng Anh)
 - `data/words.json`: chữ cái (`kind: "kana"`) và từ (`kind: "word"`), 10 chặng (`level`): Hiragana → từ → が/ぱ → từ → きゃ → từ → Katakana → từ → ガ/パ → từ. Từ chỉ ra khi bé đã đọc được mọi chữ trong từ đó.

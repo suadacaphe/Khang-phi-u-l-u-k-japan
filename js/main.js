@@ -13,6 +13,7 @@ import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
 import { joinActs } from "./acts.js";
+import { fitBoxes, fitScreen, gameWidth, HEIGHT, offerFullScreen } from "./screen.js";
 import { createSettings } from "./settings.js";
 import { createStory } from "./story.js";
 import { createTravel } from "./travel.js";
@@ -58,6 +59,8 @@ function chooseGame(saved) {
 
 async function start() {
   $("notice").textContent = strings.loading;
+  fitBoxes();
+  offerFullScreen($("full-button"), strings.fullScreen);
   $("rotate").firstElementChild.textContent = strings.rotate;
   const [config, objectTypes, sounds, gearData, tradeData, towerRules] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "data/tower.json"].map(readJson));
   const data = joinActs(await Promise.all(config.acts.map(readJson)));
@@ -90,7 +93,7 @@ async function start() {
 
   // Canvas and camera: ART-CONTRACT.md section A.
   const game = new Phaser.Game({
-    type: Phaser.AUTO, parent: "game", width: 1024, height: 768, backgroundColor: "#181615",
+    type: Phaser.AUTO, parent: "game", width: gameWidth(), height: HEIGHT, backgroundColor: "#181615",
     pixelArt: true, antialias: false, roundPixels: true,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     banner: false, audio: { noAudio: true }, scene: [],
@@ -120,9 +123,7 @@ async function start() {
   game.scene.add("map", MapScene, false);
   await new Promise((done) => (game.isBooted ? done() : game.events.once(Phaser.Core.Events.READY, done)));
   const scene = await openZone(zone, { saved });
-  fitStage(game);
-  game.scale.on("resize", () => fitStage(game));
-  window.addEventListener("resize", () => setTimeout(() => fitStage(game), 100));
+  fitScreen(game, $("stage"));
   scene.events.on("update", hud.update);
   $("notice").textContent = "";
   $("game").className = "ready";
@@ -136,12 +137,6 @@ function knownLanterns(data, saved) {
   if (saved.lanterns) return saved.lanterns;
   const reached = data.zones.findIndex((z) => z.id === saved.zone);
   return data.zones.slice(0, reached + 1).flatMap((z) => z.restSpots);
-}
-
-/** Lays the HTML stage exactly over the game picture. */
-function fitStage(game) {
-  const { left, top, width } = game.canvas.getBoundingClientRect();
-  $("stage").style.transform = `translate(${left}px, ${top}px) scale(${width / 1024})`;
 }
 
 function showDebug(game) {

@@ -8,7 +8,7 @@ html, body {
 }
 [hidden] { display: none !important; }
 #game, #touch { position: fixed; inset: 0; }
-#game { opacity: 0; transition: opacity 0.5s; }
+#game { left: env(safe-area-inset-left); right: env(safe-area-inset-right); opacity: 0; transition: opacity 0.5s; }
 #game.ready { opacity: 1; }
 #game canvas { image-rendering: pixelated; }
 #touch { touch-action: none; }
@@ -21,7 +21,7 @@ html, body {
 #notice:empty { display: none; }
 @keyframes zone-name { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
 
-/* The stage is always 1024 x 768, laid exactly over the game picture (js/main.js scales it). */
+/* The stage is 768 high and as wide as the game (1024 to 1704, js/screen.js), laid exactly over the game picture (js/screen.js scales it). */
 #stage { position: fixed; left: 0; top: 0; width: 1024px; height: 768px; transform-origin: 0 0; pointer-events: none; }
 #flash { position: fixed; inset: 0; background: #fbf7e0; pointer-events: none; animation: flash 0.55s both; }
 @keyframes flash { 0%, 50% { opacity: 0; } 25%, 100% { opacity: 1; } }
@@ -42,7 +42,7 @@ html, body {
 
 #battle { position: absolute; inset: 0; pointer-events: auto; }
 #battle p { margin: 0 0 4px; }
-.message { position: absolute; left: 20px; bottom: 18px; width: 440px; height: 184px; display: flex; flex-direction: column; justify-content: center; font-size: 23px; }
+.message { position: absolute; left: 20px; bottom: 18px; width: calc((100% - 50px) * 0.452); height: 184px; display: flex; flex-direction: column; justify-content: center; font-size: 23px; }
 .message:empty { display: none; }
 .message .big { font-size: 34px; line-height: 1.15; }
 .message .ja { font-size: 60px; line-height: 1.1; white-space: nowrap; }
@@ -52,7 +52,7 @@ html, body {
 .hear { font-size: 26px; min-height: 72px; padding: 0 18px; align-self: center; }
 .message .pair { font-size: 27px; line-height: 1.2; color: #4e6f36; }
 .message .example { font-size: 20px; line-height: 1.25; }
-.choices { position: absolute; right: 20px; bottom: 18px; width: 534px; height: 184px; display: grid; gap: 8px; grid-template: 1fr 1fr / 1fr 1fr; }
+.choices { position: absolute; right: 20px; bottom: 18px; width: calc((100% - 50px) * 0.548); height: 184px; display: grid; gap: 8px; grid-template: 1fr 1fr / 1fr 1fr; }
 button { font: inherit; text-align: left; -webkit-appearance: none; appearance: none; background: none; border-radius: 0; }
 button.wood { border-image-source: url(assets/ui/button.png); color: #fbf7e0; display: flex; align-items: center; gap: 12px; padding: 0 6px; min-width: 0; touch-action: none; }
 .choices.words button { font-size: 23px; line-height: 1.05; }
@@ -84,7 +84,7 @@ button.faded { opacity: 0.45; }
 .choices .extra.echo.ready { color: #fcdb6f; animation: glow 0.9s ease-in-out infinite alternate; }
 @keyframes glow { from { filter: brightness(1); } to { filter: brightness(1.35); } }
 .choices.echoes img { width: 36px; height: 36px; margin: -4px -6px -4px 0; }
-#spells { position: absolute; left: 0; top: 0; }
+#spells { position: absolute; left: calc(50% - 852px); top: 0; }
 button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-offset: -5px; }
 
 #stick { position: fixed; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; pointer-events: none;
@@ -103,7 +103,7 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 
 #bag-button { position: absolute; left: 20px; top: 138px; min-height: 64px; padding: 0 14px; font-size: 23px; pointer-events: auto; }
 .badge { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: #d7160e; color: #fbf7e0; font-size: 18px; line-height: 30px; text-align: center; }
-.screen { position: absolute; inset: 0; padding: 18px 32px; background: #181615cc; pointer-events: auto; }
+.screen { position: absolute; inset: 0; padding: 18px max(32px, calc(50% - 600px)); background: #181615cc; pointer-events: auto; }
 .screen p { margin: 0; }
 .screen img { image-rendering: pixelated; }
 .screen .name { font-size: 24px; }
@@ -170,12 +170,13 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen .row .can::after { content: "+"; position: absolute; right: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: #d7160e; font-size: 22px; line-height: 27px; text-align: center; }
 
 #settings-button { position: absolute; left: 328px; top: 20px; width: 64px; height: 64px; padding: 0; justify-content: center; font-size: 34px; line-height: 1; pointer-events: auto; }
-#settings { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 460px; text-align: center; padding: 14px 24px 20px; z-index: 20; pointer-events: auto; }
+#full-button { position: absolute; left: 328px; top: 92px; width: 64px; height: 64px; padding: 0; justify-content: center; font-size: 34px; line-height: 1; pointer-events: auto; }
+#settings { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--box, 1)); width: 460px; text-align: center; padding: 14px 24px 20px; z-index: 20; pointer-events: auto; }
 #settings .title { font-size: 32px; margin-bottom: 10px; }
 #settings button { width: 100%; min-height: 70px; justify-content: center; margin-top: 8px; font-size: 24px; }
 #settings .open-box { position: relative; }
 #settings .picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; cursor: pointer; }
-#travel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 520px; max-height: 92vh; overflow-y: auto; text-align: center; padding: 14px 24px 20px; z-index: 20; pointer-events: auto; }
+#travel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--box, 1)); width: 520px; max-height: calc(92vh / var(--box, 1)); overflow-y: auto; text-align: center; padding: 14px 24px 20px; z-index: 20; pointer-events: auto; }
 #travel .title { font-size: 30px; margin-bottom: 4px; }
 #travel .zone { margin: 12px 0 0; font-size: 21px; opacity: 0.8; }
 #travel button { width: 100%; min-height: 64px; justify-content: center; margin-top: 6px; font-size: 23px; }
@@ -199,7 +200,7 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #settings .note:empty { display: none; }
 
 #dialogue { position: absolute; inset: 0; pointer-events: auto; }
-#dialogue .still { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#dialogue .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #181615; image-rendering: pixelated; }
 #dialogue .face { position: absolute; bottom: 206px; width: 192px; height: 192px; image-rendering: pixelated; }
 #dialogue.left .face { left: 44px; }
 #dialogue.right .face { right: 44px; }
@@ -212,7 +213,7 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .more { position: absolute; right: 8px; bottom: 2px; border: 11px solid transparent; border-top: 14px solid #ba3a18; border-bottom: 0; animation: more 0.7s infinite alternate steps(2); }
 @keyframes more { to { transform: translateY(6px); } }
 
-#welcome { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 440px; text-align: center; padding: 14px 24px 20px; }
+#welcome { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--box, 1)); width: 440px; text-align: center; padding: 14px 24px 20px; }
 #welcome div { font-size: 32px; margin-bottom: 14px; }
 #welcome button { width: 100%; min-height: 76px; justify-content: center; margin-top: 8px; font-size: 25px; }
 
@@ -261,3 +262,36 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #workshop .buy .plus { top: -8px; bottom: auto; }
 .screen .tile.new { opacity: 1; filter: none; }
 .screen .top img { width: 56px; height: 56px; }
+
+/* A phone on its side: the picture is small on the glass but wide, so the letters are bigger (js/screen.js). */
+.phone .small { font-size: 21px; min-height: 26px; }
+.phone .card { width: 340px; }
+.phone .card .title { font-size: 27px; height: 38px; }
+.phone #settings-button, .phone #full-button { left: 368px; }
+.phone #settings-button, .phone #full-button, .phone #bag-button { min-height: 76px; }
+.phone #settings-button, .phone #full-button { width: 76px; }
+.phone #full-button { top: 104px; }
+.phone #bag-button { top: 150px; font-size: 29px; }
+.phone #goal { max-width: 460px; font-size: 26px; }
+.phone #talk { min-height: 96px; font-size: 33px; padding: 0 24px; }
+.phone .message { font-size: 29px; height: 212px; }
+.phone .message .small { min-height: 0; }
+.phone .message .tip { font-size: 23px; line-height: 1.15; }
+.phone .choices { height: 212px; }
+.phone .choices .extra { bottom: 222px; min-height: 72px; font-size: 27px; }
+.phone .message .big { font-size: 42px; }
+.phone .message .ja { font-size: 74px; }
+.phone .message .ja.long { font-size: 58px; }
+.phone .message .pair { font-size: 34px; }
+.phone .message .example { font-size: 26px; }
+.phone .hear { font-size: 32px; min-height: 84px; }
+.phone .letter { width: 42px; height: 42px; font-size: 24px; }
+.phone .choices.words button { font-size: 32px; }
+.phone .choices.japanese button { font-size: 48px; }
+.phone .japanese .long { font-size: 38px; }
+.phone .choices.moves button { font-size: 28px; }
+.phone .choices.moves small { font-size: 22px; }
+.phone .speech { height: 210px; }
+.phone .speech p { font-size: 35px; }
+.phone .speech .who { font-size: 27px; height: 36px; }
+.phone #dialogue .face { bottom: 226px; }
