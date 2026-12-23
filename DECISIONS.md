@@ -9,3 +9,4 @@ Quyết định trước 2026-12-22 (luật chơi, hình, truyện): xem `DECISI
 - 2026-12-22: Chữ Nhật dùng phông Klee One, dáng giống chữ viết tay trong sách giáo khoa.
 - 2026-12-22: Chơi được trên điện thoại nằm ngang: game rộng theo màn hình (cao luôn 768), chữ và nút to hơn trên màn hình nhỏ, nút toàn màn hình, cài được thành ứng dụng (`manifest.webmanifest`). Không lưu sẵn để chơi khi mất mạng, để luôn nhận bản mới.
 - 2026-12-23: Bố báo câu nghe khó nghe rõ. Tiếng ghi lại: chậm hơn, to hơn, bỏ tiếng vang, giữ phần đầu âm nhẹ. Câu nghe chữ cái đọc 3 lần kiểu "か… かさ… か"; 4 đáp án có nguyên âm khác nhau (か không đi với が hay さ).
+- 2026-12-23: Đổi giọng đọc từ Open JTalk (nghe rè, âm lẻ không rõ) sang VOICEVOX:九州そら, Bố nghe thử 3 giọng và chọn. Tên giọng phải ghi trong Cài đặt và `CREDITS.md`.

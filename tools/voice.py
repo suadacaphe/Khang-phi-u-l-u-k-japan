@@ -1,23 +1,27 @@
 """Development tool only (the game never runs it): records the Japanese voice of every letter and word,
 and for each letter a listening clip (<id>-listen.m4a): the letter, a word with it, the letter again.
 
-    pip install pyopenjtalk-plus numpy     (and ffmpeg)
-    python3 tools/voice.py                 records what has no sound yet
-    python3 tools/voice.py all             records all of them again (after changing the voice)
+The voice is VOICEVOX 九州そら (credit needed: see CREDITS.md). To set up:
+    pip install numpy pyopenjtalk-plus     (for its dictionary; also ffmpeg)
+    pip install the voicevox_core wheel    (github.com/VOICEVOX/voicevox_core, releases)
+    one folder with 2.vvm (github.com/VOICEVOX/voicevox_vvm) and libvoicevox_onnxruntime.so.*
+    (github.com/VOICEVOX/onnxruntime-builder)
+
+    python3 tools/voice.py <folder>        records what has no sound yet
+    python3 tools/voice.py <folder> all    records all of them again (after changing the voice)
 
 It stops when a word would be read differently from what data/words.json says.
 """
-import json, subprocess, sys
+import importlib.util, io, json, subprocess, sys, wave
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
-import pyopenjtalk
+from voicevox_core.blocking import Onnxruntime, OpenJtalk, Synthesizer, VoiceModelFile
 
-RATE = 48000
-ALONE, WORD = 0.38, 0.5  # speed: a letter by itself is very short in real speech, so it is held; words a little slow
+MODEL, STYLE = "2.vvm", 16  # 九州そら, normal
+RATE = 24000
+ALONE, WORD = 0.6, 0.75  # speed: a letter by itself is held long, words are a little slow
 PAUSE = 0.4  # seconds between the parts of a listening clip
-# Clearer consonants. No echo: it blurs single sounds.
-CLEAR = "highpass=f=70,treble=g=4:f=3500,acompressor=threshold=-24dB:ratio=2:attack=5:release=80:makeup=2"
 LOUDNESS, HIGHEST = -17, -1.5  # dB: everything equally loud
 
 root = Path(__file__).resolve().parent.parent
@@ -29,63 +33,71 @@ def katakana(text):
     return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in text)
 
 
+def start(voice):
+    """Each worker loads the voice once."""
+    global speaker
+    runtime = Onnxruntime.load_once(filename=str(next(Path(voice).rglob("libvoicevox_onnxruntime.so.*"))))
+    dictionary = Path(importlib.util.find_spec("pyopenjtalk").origin).parent / "dictionary"
+    speaker = Synthesizer(runtime, OpenJtalk(str(dictionary)), cpu_num_threads=1)
+    with VoiceModelFile.open(str(next(Path(voice).rglob(MODEL)))) as model:
+        speaker.load_voice_model(model)
+
+
+VOWELS = {v: row for v, row in zip("アイウエオ", ("アカサタナハマヤラワガザダバパャ", "イキシチニヒミリギジビピ", "ウクスツヌフムユルグズブプュ", "エケセテネヘメレゲゼデベペ", "オコソトノホモヨロゴゾドボポョ"))}
+
+
 def sounds(text):
-    """The sounds as a list, without how long a vowel is written (おう = おー)."""
-    return [p.lower() for p in pyopenjtalk.g2p(text).split() if p not in ("pau", "cl")]
+    """The sounds, without how a sound is written: ヲ = オ, ヅ = ズ, トウ = トー = トオ."""
+    out = ""
+    for c in text.translate(str.maketrans("ヲヂヅ", "オジズ")):
+        vowel = next((v for v, row in VOWELS.items() if out and out[-1] in row), "")
+        out += vowel if c == "ー" or (c == "ウ" and vowel == "オ") or (c == "イ" and vowel == "エ") else c
+    return out
 
 
-def same(text, plain):
-    one, two = ("".join(sounds(t)).replace("ou", "oo") for t in (text, plain))
-    return one == two
+def heard(query):
+    return "".join(mora.text for phrase in query.accent_phrases for mora in phrase.moras)
 
 
-def say(text, speed):
-    """The voice without the silence around it. Soft beginnings (s, h, f) are kept: they tell は from あ."""
-    wave, rate = pyopenjtalk.tts(text, speed=speed)
-    assert rate == RATE
-    wave = wave / np.abs(wave).max()
-    size = RATE // 100
-    level = np.array([np.sqrt((wave[i : i + size] ** 2).mean()) for i in range(0, len(wave) - size, size)])
-    loud = np.where(level > 10 ** (-50 / 20))[0]
-    wave = wave[max(0, (loud[0] - 3) * size) : (loud[-1] + 4) * size].copy()
-    edge = size // 2
-    wave[:edge] *= np.linspace(0, 1, edge)
-    wave[-edge * 4 :] *= np.linspace(1, 0, edge * 4)
-    return wave
+def say(query, speed):
+    """The voice without the silence around it, everything equally loud."""
+    query.speed_scale = speed
+    query.pre_phoneme_length, query.post_phoneme_length = 0.1 * speed, 0.15 * speed
+    with wave.open(io.BytesIO(speaker.synthesis(query, STYLE))) as file:
+        samples = np.frombuffer(file.readframes(file.getnframes()), np.int16) / 32768
+    level = np.abs(samples) / np.abs(samples).max()
+    loud = np.where(level > 0.02)[0]
+    samples = samples[max(0, loud[0] - RATE // 35) : loud[-1] + RATE // 20].copy()
+    samples[: RATE // 200] *= np.linspace(0, 1, RATE // 200)
+    samples[-RATE // 50 :] *= np.linspace(1, 0, RATE // 50)
+    voiced = samples[np.abs(samples) > 0.15 * np.abs(samples).max()]
+    return samples * min(10 ** (LOUDNESS / 20) / np.sqrt((voiced**2).mean()), 10 ** (HIGHEST / 20) / np.abs(samples).max())
 
 
 def letter(plain):
-    wave = say("ンン", ALONE / 2) if plain == "ン" else say(plain, ALONE)
-    # The soft beginning (the breath of ふ, ひ, は, さ) gets louder, up to 14 dB, until the vowel starts.
-    size = RATE // 100
-    level = [20 * np.log10(np.sqrt((wave[i : i + size] ** 2).mean()) + 1e-6) for i in range(0, len(wave) - size, size)]
-    vowel = next(i for i, one in enumerate(level) if one > max(level) - 8)
-    lift = [min(14, max(0, (max(level) - 14 - one) * 0.7)) if i < vowel and one > -52 else 0 for i, one in enumerate(level)]
-    return wave * 10 ** (np.interp(np.arange(len(wave)), (np.arange(len(level)) + 0.5) * size, lift) / 20)
+    return say(speaker.create_audio_query_from_kana(plain.translate(str.maketrans("ヲヂヅ", "オジズ")) + "'", STYLE), ALONE)
 
 
-def save(name, wave):
-    raw = wave.astype(np.float32).tobytes()
+def save(name, samples):
     source = ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
-    clean = subprocess.run([*source, "-af", CLEAR, "-f", "f32le", "-"], input=raw, stdout=subprocess.PIPE, check=True).stdout
-    samples = np.frombuffer(clean, np.float32)
-    voiced = samples[np.abs(samples) > 0.02]
-    gain = min(10 ** (LOUDNESS / 20) / np.sqrt((voiced**2).mean()), 10 ** (HIGHEST / 20) / np.abs(samples).max())
-    subprocess.run([*source, "-c:a", "aac", "-b:a", "80k", "-y", str(folder / f"{name}.m4a")], input=(samples * gain).tobytes(), check=True)
-    print(name, f"{len(samples) / RATE:.2f}s")
+    subprocess.run([*source, "-c:a", "aac", "-b:a", "80k", "-y", str(folder / f"{name}.m4a")], input=samples.astype(np.float32).tobytes(), check=True)
+    print(name, f"{len(samples) / RATE:.2f}s", flush=True)
 
 
 silence = np.zeros(int(RATE * PAUSE))
+
+
 def record(word):
     name = word["id"]
-    if (folder / f"{name}.m4a").exists() and "all" not in sys.argv[1:]:
+    if (folder / f"{name}.m4a").exists() and "all" not in sys.argv[2:]:
         return
     plain = "コンニチワ" if word["ja"] == "こんにちは" else katakana(word["ja"])  # katakana: は alone is "ha", not "wa"
     if word["kind"] == "word":
         text = word.get("kanji") or word["ja"]  # kanji carries the right melody
-        if not same(text, plain):
-            raise SystemExit(f"{name}: {text} is read {sounds(text)}, not {sounds(plain)}")
-        save(name, say(text, WORD))
+        query = speaker.create_audio_query(text, STYLE)
+        if sounds(heard(query)) != sounds(plain):
+            raise ValueError(f"{name}: {text} is read {heard(query)}, not {plain}")
+        save(name, say(query, WORD))
         return
     alone = letter(plain)
     save(name, alone)
@@ -93,11 +105,16 @@ def record(word):
     parts = [alone]
     if "example" in word:
         example = word["example"].split(" (")[0].replace(" ", "")
-        parts.append(say(example if "を" in example or same(example, katakana(example)) else katakana(example), WORD))
+        query = speaker.create_audio_query(example, STYLE)
+        if sounds(heard(query)) != sounds(katakana(example)):
+            query = speaker.create_audio_query(katakana(example), STYLE)
+        if sounds(heard(query)) != sounds(katakana(example)):
+            raise ValueError(f"{name}: {example} is read {heard(query)}")
+        parts.append(say(query, WORD))
     parts.append(alone)
     save(f"{name}-listen", np.concatenate([part for one in parts for part in (one, silence)][:-1]))
 
 
 if __name__ == "__main__":
-    with Pool() as pool:
+    with Pool(initializer=start, initargs=(sys.argv[1],)) as pool:
         pool.map(record, json.loads((root / "data/words.json").read_text())["words"], chunksize=8)

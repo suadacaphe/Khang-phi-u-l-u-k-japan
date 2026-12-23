@@ -22,7 +22,8 @@ export function createSettings({ button, root, sound }) {
   const picker = Object.assign(document.createElement("input"), { type: "file", accept: ".json,application/json,text/plain", className: "picker" });
   const openBox = element("div", "open-box");
   openBox.append(openButton, picker);
-  const front = [title, soundButton, saveButton, openBox, notebookButton, note, closeButton];
+  const credit = element("p", "credit", strings.voiceCredit); // the voice may be used only with its name shown
+  const front = [title, soundButton, saveButton, openBox, notebookButton, note, closeButton, credit];
   root.replaceChildren(...front);
 
   const showSound = () => { soundButton.textContent = sound.isOn() ? strings.soundIsOn : strings.soundIsOff; };
