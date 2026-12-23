@@ -104,14 +104,17 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
         if (options.length < 4 && !options.some((o) => o.ja === w.ja || o.romaji === w.romaji || meaningOf(o) === meaningOf(w))) options.push(w);
       }
     };
+    const prompt = stage === 1 ? "ja" : stage === 2 ? "meaning" : stage === 3 ? "listen" : Math.random() < 0.5 ? "meaning" : "listen";
     const peers = words.filter((w) => w.kind === word.kind && w.level === word.level);
-    if (stage === 4) {
+    if (prompt === "listen" && word.kind === "kana") { // か and が, or ma and na, are too close to hear: each choice has its own vowel
+      const vowel = (w) => w.romaji.at(-1);
+      for (const w of [...shuffle(peers.filter((one) => isSeen(one.id))), ...peers]) if (!options.some((o) => vowel(o) === vowel(w))) add([w]);
+    } else if (stage === 4) {
       add(shuffle(lookAlike[word.id].map((id) => byId[id])));
       if (word.kind === "word") add(shuffle(peers.filter((w) => w.topic === word.topic)));
     }
     add(shuffle(peers.filter((w) => isSeen(w.id))));
     add(peers); // too few met yet: the next ones in order
-    const prompt = stage === 1 ? "ja" : stage === 2 ? "meaning" : stage === 3 ? "listen" : Math.random() < 0.5 ? "meaning" : "listen";
     return { word, stage, prompt, options: shuffle(options), fresh: isFresh(word.id) };
   }
 

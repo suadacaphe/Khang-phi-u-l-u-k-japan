@@ -85,7 +85,7 @@ export function createSound({ volumes, effects, songs }) {
   const all = group(on ? 1 : 0, context.destination);
   const musicOut = group(volumes.music, all), effectsOut = group(volumes.effects, all), voiceOut = group(volumes.voice, all);
   const hiss = noiseBuffer(context), rendered = {}, words = {};
-  let wanted = null, playing = null;
+  let wanted = null, playing = null, voice = null; // voice = the recording being said
 
   // A browser allows sound only after the first touch; a phone call or the lock button can stop it again.
   const wake = () => { if (context.state !== "running" && document.visibilityState === "visible") context.resume().catch(() => {}); };
@@ -136,6 +136,8 @@ export function createSound({ volumes, effects, songs }) {
     const buffer = await loadWord(id);
     if (!buffer) return;
     const now = context.currentTime, source = context.createBufferSource();
+    voice?.stop(); // one voice at a time
+    voice = source;
     source.buffer = buffer; source.connect(voiceOut); source.start();
     musicOut.gain.cancelScheduledValues(now);
     musicOut.gain.setTargetAtTime(volumes.music * volumes.duck, now, 0.04);

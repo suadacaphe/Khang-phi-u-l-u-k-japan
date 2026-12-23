@@ -1,6 +1,6 @@
 {
   "_note": "All sounds except the spoken words (assets/audio/words/, made with tools/voice.mjs). The game plays these notes itself: no sound files. volumes: 0-1. duck = how soft the music gets while a word is spoken.",
-  "volumes": { "music": 0.3, "effects": 0.45, "voice": 1, "duck": 0.25 },
+  "volumes": { "music": 0.3, "effects": 0.45, "voice": 1, "duck": 0.08 },
 
   "_effects_note": "Each effect is a few layers played together. wave (sine, triangle, square, sawtooth) = a tone sliding from -> to (Hz); noise = a hiss through a filter sliding from -> to. at = starts after (seconds), time = length (seconds). notes = a little tune: note:steps, step = seconds per step.",
   "effects": {

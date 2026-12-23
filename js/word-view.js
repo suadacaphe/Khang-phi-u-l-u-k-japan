@@ -10,6 +10,9 @@ export function japanese(tag, className, text) {
   return node;
 }
 
+/** The recording to listen to: a letter alone is hard to hear, so its clip says か … かさ … か (tools/voice.py). */
+export const clipOf = (word) => (word.kind === "kana" ? `${word.id}-listen` : word.id);
+
 /** What an answer button says: the meaning (or sound) when he reads Japanese, else the Japanese. */
 export const optionText = (option, prompt) => (prompt === "ja" ? element("span", "", meaningOf(option)) : japanese("span", option.ja.length > 5 ? "long" : "", option.ja));
 

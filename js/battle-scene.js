@@ -3,6 +3,7 @@ import { createBattle } from "./battle.js";
 import { battleHeight, drawOutfit, loadOutfit, paintOutfit } from "./outfit.js";
 import { createSpellShow } from "./spell-show.js";
 import { strings } from "./strings.js";
+import { clipOf } from "./word-view.js";
 
 const GROUND = 540; // where the feet are
 const HERO_X = 330, MONSTER_X = 752;
@@ -55,7 +56,7 @@ export class BattleScene extends Phaser.Scene {
     this.sway = this.tweens.add({ targets: this.foe, y: GROUND - 3, duration: 700, yoyo: true, repeat: -1, ease: "Stepped", easeParams: [2] });
 
     const words = adventure.battleWords();
-    this.setup.sound.prepareWords(words.map((w) => w.id));
+    this.setup.sound.prepareWords(words.flatMap((w) => [...new Set([w.id, clipOf(w)])]));
     const armor = monster.wordArmor ? { ...config.wordArmor, layers: monster.armorLayers ?? config.wordArmor.layers } : undefined;
     this.echoes = { ...config.echoes, charge: this.setup.echoCharge ?? config.echoes.charge };
     this.battle = createBattle({
@@ -104,13 +105,13 @@ export class BattleScene extends Phaser.Scene {
     }
 
     const question = echo ? battle.castEcho(echo) : battle.castMove(move), { word } = question;
-    const heard = await Promise.race([sound.canSay(word.id), wait(config.readSeconds.voice).then(() => false)]);
+    const heard = await Promise.race([sound.canSay(clipOf(word)), wait(config.readSeconds.voice).then(() => false)]);
     if (question.fresh) {
-      sound.speak(word.id);
+      sound.speak(clipOf(word));
       panel.teach(word);
       await panel.pause(config.readSeconds.tapAfter, config.readSeconds.teach);
     }
-    const hear = () => sound.speak(word.id);
+    const hear = () => sound.speak(clipOf(word));
     if (question.prompt === "listen" && heard) hear();
     const chosen = await panel.ask(question, { heard, hear });
     const result = battle.answer(chosen), { guard } = echo ? {} : config.moves[move], spell = result.element;

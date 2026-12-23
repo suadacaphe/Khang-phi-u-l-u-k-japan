@@ -67,7 +67,7 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 - `data/words.json`: chữ cái (`kind: "kana"`) và từ (`kind: "word"`), 10 chặng (`level`): Hiragana → từ → が/ぱ → từ → きゃ → từ → Katakana → từ → ガ/パ → từ. Từ chỉ ra khi bé đã đọc được mọi chữ trong từ đó.
 - Chưa dùng Kanji. `kanji` trong dữ liệu chỉ để máy đọc đúng giọng.
 - Chữ hay từ mới luôn được giới thiệu trước (hình chữ, cách đọc, ví dụ, tiếng) rồi mới hỏi.
-- 4 bậc hỏi: đọc chữ → tìm chữ → nghe rồi chọn → chữ dễ nhầm. Luật ôn: `js/word-memory.js`, số trong `data/config.json` (`words`).
+- 4 bậc hỏi: đọc chữ → tìm chữ → nghe rồi chọn → chữ dễ nhầm. Câu nghe chữ cái dùng file `<id>-listen.m4a` (か… かさ… か). Luật ôn: `js/word-memory.js`, số trong `data/config.json` (`words`).
 - Sửa danh sách từ xong: chạy `node tools/check-words.mjs`, rồi `python3 tools/voice.py` để ghi tiếng cho từ mới.
 - Bản tiếng Anh là kho riêng: không sửa từ đây. Muốn lấy hồi mới, hình mới thì chép sang.
 

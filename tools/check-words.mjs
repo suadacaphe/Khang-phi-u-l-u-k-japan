@@ -11,6 +11,7 @@ for (const w of words) {
   check(!ids.has(w.id), `${w.id}: twice`);
   ids.add(w.id);
   check(existsSync(new URL(`../assets/audio/words/${w.id}.m4a`, import.meta.url)), `${w.id}: no sound`);
+  if (w.kind === "kana") check(existsSync(new URL(`../assets/audio/words/${w.id}-listen.m4a`, import.meta.url)), `${w.id}: no listening clip`);
   if (w.kind === "kana") letters.set(w.ja, w.level);
 }
 /** Letters of a text that come after this level (っ ッ ー and small letters after another one are explained by a note). */

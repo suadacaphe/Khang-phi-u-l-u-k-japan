@@ -1,6 +1,6 @@
 // The town shops: Chú Đe's forge (forge, shop, selling, another element), Chị Lọ's potions, Ông Khắc's engraving for word badges.
 import { button, element, iconOf } from "./element.js";
-import { drawPrompt, drawWord, optionText } from "./word-view.js";
+import { clipOf, drawPrompt, drawWord, optionText } from "./word-view.js";
 import { strings } from "./strings.js";
 
 const LETTERS = ["A", "B", "X", "Y"];
@@ -109,7 +109,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
   /** One word makes the fire hotter. Gives true when he knew it. */
   async function ask() {
     const word = adventure.memory.oneWord(), { prompt: shown, options, stage, fresh } = adventure.memory.question(word);
-    const heard = await Promise.race([sound.canSay(word.id), wait(config.readSeconds.voice).then(() => false)]), hear = () => sound.speak(word.id);
+    const heard = await Promise.race([sound.canSay(clipOf(word)), wait(config.readSeconds.voice).then(() => false)]), hear = () => sound.speak(clipOf(word));
     const body = root.querySelector(".main"), prompt = element("div", "prompt"), answers = element("div", "answers"), chance = strings.hotter(forge.word);
     if (fresh) {
       prompt.append(element("p", "small", strings.newWord[word.kind]), ...drawWord(word, true));
