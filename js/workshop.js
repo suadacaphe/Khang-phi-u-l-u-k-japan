@@ -108,7 +108,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   /** One word makes the fire hotter. Gives true when he knew it. */
   async function ask() {
-    const word = adventure.memory.oneWord(), { prompt: shown, options, stage, fresh } = adventure.memory.question(word);
+    const word = adventure.memory.oneWord(), { prompt: shown, options, stage, fresh } = adventure.memory.question(word, sound.isListening());
     const heard = await Promise.race([sound.canSay(clipOf(word)), wait(config.readSeconds.voice).then(() => false)]), hear = () => sound.speak(clipOf(word));
     const body = root.querySelector(".main"), prompt = element("div", "prompt"), answers = element("div", "answers"), chance = strings.hotter(forge.word);
     if (fresh) {

@@ -96,15 +96,16 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
   }
 
   /** A question for this word at its stage: { word, stage, prompt: "ja" | "meaning" | "listen", options, fresh }.
+   *  listening = false: no question that must be heard; the sound or meaning is shown instead (counted as stage 2).
    *  Options show the meaning when prompt is "ja", else the Japanese. No two options look, sound or mean the same. */
-  function question(word) {
-    const stage = stageOf(word.id), options = [word];
+  function question(word, listening = true) {
+    const own = stageOf(word.id), stage = own === 3 && !listening ? 2 : own, options = [word];
     const add = (list) => {
       for (const w of list) {
         if (options.length < 4 && !options.some((o) => o.ja === w.ja || o.romaji === w.romaji || meaningOf(o) === meaningOf(w))) options.push(w);
       }
     };
-    const prompt = stage === 1 ? "ja" : stage === 2 ? "meaning" : stage === 3 ? "listen" : Math.random() < 0.5 ? "meaning" : "listen";
+    const prompt = stage === 1 ? "ja" : stage === 2 ? "meaning" : stage === 3 ? "listen" : !listening || Math.random() < 0.5 ? "meaning" : "listen";
     const peers = words.filter((w) => w.kind === word.kind && w.level === word.level);
     if (prompt === "listen" && word.kind === "kana") { // か and が, or ma and na, are too close to hear: each choice has its own vowel
       const vowel = (w) => w.romaji.at(-1);

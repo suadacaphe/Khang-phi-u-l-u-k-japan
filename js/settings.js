@@ -1,4 +1,4 @@
-// The wheel button: sound on or off, the saved game as a file (to keep it safe or take it to another iPad), and Bố's word notebook.
+// The wheel button: sound on or off, questions to listen to on or off, the saved game as a file (to keep it safe or take it to another iPad), and Bố's word notebook.
 // The game still saves itself; the file is a copy of the last save.
 import { exportGame, keepImported, readImported } from "./save.js";
 import { drawNotebook } from "./notebook-view.js";
@@ -12,6 +12,7 @@ export function createSettings({ button, root, sound }) {
   let game = null, wordReport = null, markKnown = null, chosen = null; // chosen = the game from a file, waiting for the second tap
   const title = element("div", "title", strings.settings);
   const soundButton = element("button", "panel wood");
+  const listeningButton = element("button", "panel wood");
   const saveButton = element("button", "panel wood", strings.saveToFile);
   const openButton = element("button", "panel wood", strings.openFile);
   const closeButton = element("button", "panel wood", strings.close);
@@ -23,15 +24,16 @@ export function createSettings({ button, root, sound }) {
   const openBox = element("div", "open-box");
   openBox.append(openButton, picker);
   const credit = element("p", "credit", strings.voiceCredit); // the voice may be used only with its name shown
-  const front = [title, soundButton, saveButton, openBox, notebookButton, note, closeButton, credit];
+  const front = [title, soundButton, listeningButton, saveButton, openBox, notebookButton, note, closeButton, credit];
   root.replaceChildren(...front);
 
   const showSound = () => { soundButton.textContent = sound.isOn() ? strings.soundIsOn : strings.soundIsOff; };
+  const showListening = () => { listeningButton.textContent = sound.isListening() ? strings.listeningIsOn : strings.listeningIsOff; };
   const say = (text) => { note.textContent = text; };
   const showOpen = () => { openButton.textContent = chosen ? strings.openSure(chosen.adventure.level) : strings.openFile; picker.hidden = !!chosen; };
   function open() {
     root.classList.remove("wide"); root.replaceChildren(...front);
-    chosen = null; say(""); showSound();
+    chosen = null; say(""); showSound(); showListening();
     showOpen();
     root.hidden = false;
     if (game && !game.isPaused) game.pause();
@@ -68,6 +70,7 @@ export function createSettings({ button, root, sound }) {
 
   press(button, () => (root.hidden ? open() : close()));
   press(soundButton, () => { sound.toggle(); showSound(); });
+  press(listeningButton, () => { sound.toggleListening(); showListening(); say(sound.isListening() ? "" : strings.noListening); });
   press(saveButton, saveToFile);
   press(openButton, openFile);
   press(closeButton, close);

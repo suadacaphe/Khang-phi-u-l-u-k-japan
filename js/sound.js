@@ -1,6 +1,7 @@
 // Music, effects and the spoken words. What they sound like is data (data/sounds.json);
 // the words are recordings (assets/audio/words/<word id>.m4a).
 const SWITCH = "khang-sound"; // remembers on this iPad if the sound was turned off
+const LISTENING = "khang-listening"; // remembers on this iPad if questions to listen to were turned off
 const SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const STEPS_PER_BAR = 8;
 
@@ -77,6 +78,10 @@ export async function renderSong(song) {
 export function createSound({ volumes, effects, songs }) {
   let on = true;
   try { on = localStorage.getItem(SWITCH) !== "off"; } catch { /* private window */ }
+  let listening = true;
+  try { listening = localStorage.getItem(LISTENING) !== "off"; } catch { /* private window */ }
+  const showListening = () => document.body.classList.toggle("no-listening", !listening); // a question already on the screen changes too (style.css)
+  showListening();
   // "playback": heard even when the iPad is set to silent, like a video.
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* older iPad */ }
   const Context = window.AudioContext ?? window.webkitAudioContext;
@@ -152,6 +157,13 @@ export function createSound({ volumes, effects, songs }) {
     play, music, speak, canSay, context,
     prepareWords: (ids) => { for (const id of ids) loadWord(id); },
     isOn: () => on,
+    /** Whether battles and the forge may ask what must be heard (his choice in the settings; the sound itself stays as it is). */
+    isListening: () => listening,
+    toggleListening() {
+      listening = !listening;
+      showListening();
+      try { localStorage.setItem(LISTENING, listening ? "on" : "off"); } catch { /* private window */ }
+    },
     toggle() {
       on = !on;
       all.gain.setTargetAtTime(on ? 1 : 0, context.currentTime, 0.03);

@@ -29,7 +29,7 @@ export function fitScreen(game, stage) {
 
 /** The boxes in the middle of the screen (settings, start, flying) get smaller on a low screen; needed before the game runs too. */
 export function fitBoxes() {
-  const fit = () => document.documentElement.style.setProperty("--box", Math.min(1, window.innerHeight / 640));
+  const fit = () => document.documentElement.style.setProperty("--box", Math.min(1, window.innerHeight / 660));
   window.addEventListener("resize", fit);
   fit();
 }

@@ -33,6 +33,8 @@ while (Object.values(memory.state.items).filter((one) => one.badged).length < wo
   for (let i = 0; i < turns; i++) {
     const word = list[i % list.length], { options, stage } = memory.question(word);
     if (options.length !== 4 || !options.includes(word) || new Set(options.map(meaningOf)).size !== 4 || new Set(options.map((o) => o.ja)).size !== 4) problems.push(`${word.id}: bad choices`);
+    const quiet = memory.question(word, false); // listening turned off in the settings
+    if (quiet.prompt === "listen" || quiet.stage === 3 || quiet.options.length !== 4) problems.push(`${word.id}: asks to listen when that is turned off`);
     seenAt[word.level] ??= battle;
     memory.answer(word, Math.random() < 0.8, stage);
   }
